@@ -3,31 +3,6 @@ import { isProduction } from "@/lib/env"
 
 const DOMAIN = "https://founderbacon.com"
 
-// Bots d'entrainement / scraping LLM. Respectent generalement robots.txt.
-const AI_BOTS = [
-  "GPTBot",
-  "ChatGPT-User",
-  "OAI-SearchBot",
-  "ClaudeBot",
-  "anthropic-ai",
-  "Claude-Web",
-  "Google-Extended",
-  "PerplexityBot",
-  "Perplexity-User",
-  "CCBot",
-  "Bytespider",
-  "Amazonbot",
-  "Meta-ExternalAgent",
-  "FacebookBot",
-  "cohere-ai",
-  "Diffbot",
-  "ImagesiftBot",
-  "omgili",
-  "DataForSeoBot",
-  "AI2Bot",
-  "Applebot-Extended",
-]
-
 export default function robots(): MetadataRoute.Robots {
   // Hors production : bloquer tout crawling pour ne pas indexer
   // staging.founderbacon.com ni les previews.
@@ -37,6 +12,9 @@ export default function robots(): MetadataRoute.Robots {
     }
   }
 
+  // Les robots IA (ChatGPT, Perplexity, Claude, Gemini...) ne sont volontairement
+  // pas bloques : ils citent le site quand quelqu'un cherche une arme STW.
+  // Une seule regle "*" s'applique donc a tous les robots.
   return {
     rules: [
       {
@@ -53,13 +31,7 @@ export default function robots(): MetadataRoute.Robots {
           "/api/",
         ],
       },
-      // Bloquer les scrapers IA (training LLMs)
-      {
-        userAgent: AI_BOTS,
-        disallow: "/",
-      },
     ],
     sitemap: `${DOMAIN}/sitemap.xml`,
-    host: DOMAIN,
   }
 }

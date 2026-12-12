@@ -3,7 +3,10 @@
   "version": "0.3.6",
   "private": true,
   "scripts": {
+    "routes:generate": "node scripts/generate-sitemap-routes.mjs",
+    "predev": "npm run routes:generate",
     "dev": "next dev",
+    "prebuild": "npm run routes:generate",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
