@@ -54,11 +54,11 @@ const akkordeonThirteen = localFont({
 
 const API_ORIGIN = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "")
 
-// Umami : analytics sans cookies (pas de bandeau RGPD requis).
+// Analytics auto-hebergees (stats.lucasraffalli.com). Le siteId est un
+// identifiant public, pas un secret.
 // Charge uniquement en production pour ne pas polluer les stats avec
 // le trafic local et les previews.
-const UMAMI_SRC = "https://cloud.umami.is/script.js"
-const UMAMI_WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID
+const ANALYTICS_SRC = "https://stats.lucasraffalli.com/api/script.js?siteId=2710a03e89e5"
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const features = await fetchFeatures()
@@ -75,9 +75,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <link rel="dns-prefetch" href="https://cdn.founderbacon.com" />
       </head>
       <body className="container m-0 overflow-x-clip bg-background p-0 text-foreground">
-        {isProduction() && UMAMI_WEBSITE_ID && (
-          <Script defer src={UMAMI_SRC} data-website-id={UMAMI_WEBSITE_ID} strategy="afterInteractive" />
-        )}
+        {isProduction() && <Script defer src={ANALYTICS_SRC} strategy="afterInteractive" />}
         <FeatureProvider initial={features}>
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
             <RouteGuard>
