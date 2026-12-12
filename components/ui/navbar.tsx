@@ -8,6 +8,7 @@ import { BgNavbar } from "@/components/svg/BgNavbar"
 import { FbcnLogo } from "@/components/svg/FbcnLogo"
 import { SearchBar } from "@/components/ui/search-bar"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
+import { trackEvent } from "@/lib/analytics"
 import type { Locale } from "@/lib/i18n"
 import type en from "@/lang/en.json"
 
@@ -81,6 +82,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
               target="_blank"
               rel="noopener noreferrer"
               className={`${navLinkBase} ${navLinkInactive}`}
+              onClick={() => trackEvent("api_docs_click", { source: "desktop" })}
             >
               {dict.navbar.API}
             </a>
@@ -120,7 +122,10 @@ export function Navbar({ locale, dict }: NavbarProps) {
             target="_blank"
             rel="noopener noreferrer"
             className={`${navLinkBase} ${navLinkInactive}`}
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              trackEvent("api_docs_click", { source: "mobile" })
+              setOpen(false)
+            }}
           >
             {dict.navbar.API}
           </a>

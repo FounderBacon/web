@@ -7,6 +7,7 @@ import { fetchRangedWeapon, fetchMeleeWeapon, calculateWeaponStats } from "@/lib
 import { fetchHero } from "@/lib/api/heroes";
 import { fetchTeamPerk } from "@/lib/api/team-perks";
 import { track } from "@/lib/api/track";
+import { trackEvent } from "@/lib/analytics";
 import { buildHeroSlot } from "@/lib/loadout/buildSlot";
 import { loadoutToApiPayload } from "@/lib/loadout/selectors";
 import { useLoadout, type LoadoutHeroSlot, type LoadoutTeamPerk } from "@/lib/loadout/store";
@@ -363,6 +364,7 @@ export default function WeaponPage() {
     const url = buildShareUrl();
     try {
       await navigator.clipboard.writeText(url);
+      trackEvent("build_share", { item_type: params.type, slug: params.slug });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -418,6 +420,7 @@ export default function WeaponPage() {
   }, [isEditLink, params.type, params.slug]);
 
   function handleCompare() {
+    trackEvent("compare_add", { item_type: params.type, slug: params.slug });
     addToCompare({
       ref: compareRef,
       init: compareInit,

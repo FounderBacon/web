@@ -5,6 +5,7 @@ import { useState } from "react"
 import { QrShareDialog } from "@/components/share/QrShareDialog"
 import { AssetImage } from "@/components/ui/asset-image"
 import { Button } from "@/components/ui/button"
+import { trackEvent } from "@/lib/analytics"
 import { weaponIcon } from "@/lib/cdn"
 import { RARITY_TEXT } from "@/lib/constants"
 import { useCompareT } from "@/lib/compare/i18n"
@@ -131,7 +132,14 @@ export function WeaponHeader({
             {copied ? <Check className="size-3" /> : <Share2 className="size-3" />}
             <span className="hidden sm:inline">{copied ? "Copied!" : "Share"}</span>
           </Button>
-          <Button size="xs" variant="outline" onClick={() => setQrOpen(true)}>
+          <Button
+            size="xs"
+            variant="outline"
+            onClick={() => {
+              trackEvent("build_qr_open", { item_type: weapon.type, slug: weapon.slug })
+              setQrOpen(true)
+            }}
+          >
             <QrCode className="size-3" />
             <span className="hidden sm:inline">QR</span>
           </Button>

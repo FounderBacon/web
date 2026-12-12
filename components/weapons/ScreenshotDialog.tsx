@@ -10,6 +10,7 @@ import { formatNumber } from "@/lib/format"
 import { splitPerkSlots } from "@/lib/perks"
 import type { LoadoutHeroSlot, LoadoutTeamPerk } from "@/lib/loadout/store"
 import { qrUrl } from "@/lib/api/qr"
+import { trackEvent } from "@/lib/analytics"
 import { FbcnLogo } from "@/components/svg/FbcnLogo"
 import { ScreenshotQrCard } from "@/components/share/screenshot/ScreenshotQrCard"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
@@ -213,6 +214,7 @@ export function ScreenshotDialog({
       link.download = `${weapon.slug}-build.jpg`
       link.href = dataUrl
       link.click()
+      trackEvent("screenshot_download", { item_type: weapon.type, slug: weapon.slug })
     } catch {
       // Fallback silencieux
     } finally {
