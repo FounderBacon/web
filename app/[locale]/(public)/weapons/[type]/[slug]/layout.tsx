@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import { JsonLd } from "@/components/common/JsonLd"
+import { ApiError } from "@/lib/api/client"
 import { fetchRangedWeapon, fetchMeleeWeapon } from "@/lib/api/weapons"
 import { weaponIconLarge } from "@/lib/cdn"
 import { isValidLocale, type Locale } from "@/lib/i18n"
 import { breadcrumbSchema, thingPageSchema } from "@/lib/jsonld"
-import { itemDescription, itemTitle, nameFromSlug, pageAlternates } from "@/lib/seo"
+import { itemDescription, itemTitle, nameFromSlug, pageAlternates, socialMetadata } from "@/lib/seo"
 import type { WeaponDetail } from "@/lib/types/weapon"
 
 interface Props {
@@ -17,9 +19,12 @@ interface Props {
 async function getWeapon(type: string, slug: string): Promise<WeaponDetail | null> {
   try {
     return type === "melee" ? await fetchMeleeWeapon(slug) : await fetchRangedWeapon(slug)
-  } catch {
-    // API down ou slug inconnu : on retombe sur les metadonnees derivees du slug
-    // plutot que de casser le rendu de la page.
+  } catch (error) {
+    // Slug inconnu : vraie page 404 (noindex), sinon Google pourrait indexer
+    // n'importe quelle URL /weapons/<type>/<texte> comme une page d'arme.
+    if (error instanceof ApiError && error.status === 404) notFound()
+    // API down : on retombe sur les metadonnees derivees du slug plutot que
+    // de casser le rendu de la page.
     return null
   }
 }
@@ -40,11 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: itemTitle(name),
     description,
-    openGraph: {
-      title: `${name} | FounderBacon`,
-      description,
-      type: "article",
-    },
+    ...socialMetadata({ locale, path: `/weapons/${type}/${slug}`, title: `${name} | FounderBacon`, description }),
     alternates: pageAlternates(locale, `/weapons/${type}/${slug}`),
   }
 }

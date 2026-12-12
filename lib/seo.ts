@@ -96,3 +96,43 @@ export function pageAlternates(locale: Locale, path: string): Metadata["alternat
     },
   }
 }
+
+const OG_LOCALE: Record<Locale, string> = { en: "en_US", fr: "fr_FR" }
+const SOCIAL_IMAGE = "/opengraph_image.png"
+
+// Open Graph + Twitter d'une page de contenu.
+// Next REMPLACE (et ne fusionne pas) l'objet `openGraph` / `twitter` du layout
+// parent : une page qui ne declare que title/description perd og:image, og:url
+// et og:site_name, et ses balises Twitter gardent le titre generique du site.
+// On repete donc ici tout ce qu'un apercu (Discord, X, Reddit) doit trouver.
+export function socialMetadata({
+  locale,
+  path,
+  title,
+  description,
+}: {
+  locale: Locale
+  path: string
+  title: string
+  description: string
+}): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      type: "article",
+      locale: OG_LOCALE[locale],
+      url: `${DOMAIN}/${locale}${path}`,
+      siteName: "FounderBacon",
+      title,
+      description,
+      images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      site: "@FounderBacon",
+      creator: "@FounderBacon",
+      title,
+      description,
+      images: [SOCIAL_IMAGE],
+    },
+  }
+}
