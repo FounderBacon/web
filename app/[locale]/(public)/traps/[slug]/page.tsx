@@ -9,6 +9,9 @@ import { track } from "@/lib/api/track";
 import type { TrapDetail } from "@/lib/types/trap";
 import type { TierData } from "@/lib/types/shared";
 import type { Perk } from "@/lib/types/weapon";
+import { splitPerkSlots } from "@/lib/perks";
+import { loadoutToApiPayload } from "@/lib/loadout/selectors";
+import { useLoadout } from "@/lib/loadout/store";
 import { SectionContainer } from "@/components/public/SectionContainer";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { TrapHeader } from "@/components/traps/TrapHeader";
@@ -18,6 +21,7 @@ import { TrapStatsColumn } from "@/components/traps/TrapStatsColumn";
 import { TrapInfoColumn } from "@/components/traps/TrapInfoColumn";
 import { BuildColumn } from "@/components/weapons/BuildColumn";
 import { EffectsColumn } from "@/components/weapons/EffectsColumn";
+import { useOffensive } from "@/lib/loadout/useOffensive";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 export default function TrapPage() {
@@ -37,10 +41,14 @@ export default function TrapPage() {
     const v = parseInt(initialParamsRef.current.l ?? "", 10);
     return isNaN(v) ? 0 : v;
   });
-  const [offensive, setOffensive] = useState(() => {
-    const v = parseInt(initialParamsRef.current.o ?? "", 10);
-    return isNaN(v) ? 0 : v;
-  });
+  // Offensive du profil par defaut ; `?o=` ou une saisie sur la fiche la rendent locale.
+  const {
+    offensive,
+    isLocal: offensiveLocal,
+    override: offensiveOverride,
+    setOffensive,
+    resetOffensive,
+  } = useOffensive(initialParamsRef.current.o);
   // Si l'URL contient level, on bypass le reset auto au mount (sinon le tier change le ramene au min)
   const levelFromUrlRef = useRef(!!initialParamsRef.current.l);
 
@@ -50,6 +58,18 @@ export default function TrapPage() {
   const [statsLoading, setStatsLoading] = useState(false);
   const calcAbortRef = useRef<AbortController | null>(null);
   const trackCalcRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Loadout heros (commander + support + team) : perks applicables aux pieges
+  const loadoutCommander = useLoadout((s) => s.commander);
+  const loadoutSupport = useLoadout((s) => s.support);
+  const loadoutTeamPerks = useLoadout((s) => s.teamPerks);
+  const heroPayload = loadoutToApiPayload({
+    commander: loadoutCommander,
+    support: loadoutSupport,
+    teamPerks: loadoutTeamPerks,
+  });
+  // Serialise pour une dep stable (re-calc seulement quand le loadout change reellement)
+  const heroKey = JSON.stringify(heroPayload ?? null);
 
   useEffect(() => {
     async function load() {
@@ -127,8 +147,15 @@ export default function TrapPage() {
       perkIds: [],
     });
 
-    const modifiedReq = perkIds.length > 0
-      ? calculateTrapStats(params.slug, { tier, level, offensive, perkIds })
+    // Stats finales : avec heros et/ou perks (sinon = base)
+    const modifiedReq = perkIds.length > 0 || heroPayload
+      ? calculateTrapStats(params.slug, {
+          tier,
+          level,
+          offensive,
+          perkIds,
+          ...(heroPayload && { hero: heroPayload }),
+        })
       : null;
 
     Promise.all([baseReq, modifiedReq])
@@ -161,18 +188,23 @@ export default function TrapPage() {
       controller.abort();
       if (trackCalcRef.current) clearTimeout(trackCalcRef.current);
     };
-  }, [trap, tier, level, offensive, selectedPerks, params.slug]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- heroPayload est represente par heroKey
+  }, [trap, tier, level, offensive, selectedPerks, params.slug, heroKey]);
 
-  // Construction des query params (utilisee par sync URL + share + QR)
-  const writeUrlParams = useCallback((url: URL) => {
+  // Construction des query params (utilisee par sync URL + share + QR).
+  //
+  // L'offensive ne va dans l'URL de la page que si elle est locale : sinon un
+  // simple rechargement la figerait a la valeur du profil du moment. Un lien
+  // partage, lui, porte la valeur appliquee, pour montrer les memes chiffres.
+  const writeUrlParams = useCallback((url: URL, forShare = false) => {
     url.search = "";
     url.searchParams.set("t", tier);
     for (const [slot, perk] of Object.entries(selectedPerks)) {
       if (perk) url.searchParams.set(`p${slot}`, perk.perkId);
     }
     if (level > 0) url.searchParams.set("l", String(level));
-    if (offensive > 0) url.searchParams.set("o", String(offensive));
-  }, [tier, selectedPerks, level, offensive]);
+    if (forShare ? offensive > 0 : offensiveOverride !== undefined) url.searchParams.set("o", String(offensive));
+  }, [tier, selectedPerks, level, offensive, offensiveOverride]);
 
   useEffect(() => {
     if (!trap) return;
@@ -183,7 +215,7 @@ export default function TrapPage() {
 
   const buildShareUrl = useCallback(() => {
     const url = new URL(window.location.href);
-    writeUrlParams(url);
+    writeUrlParams(url, true);
     return url.toString();
   }, [writeUrlParams]);
 
@@ -191,7 +223,7 @@ export default function TrapPage() {
   const buildSharePath = useCallback(() => {
     if (typeof window === "undefined") return "";
     const url = new URL(window.location.href);
-    writeUrlParams(url);
+    writeUrlParams(url, true);
     return url.pathname + url.search;
   }, [writeUrlParams]);
 
@@ -227,8 +259,8 @@ export default function TrapPage() {
 
   const tierData: TierData | undefined = trap.tiers[tier];
 
-  const lastSlot = trap.perkSlots[trap.perkSlots.length - 1];
-  const weaponPerk = lastSlot ? (selectedPerks[lastSlot.slot] ?? lastSlot.availablePerks[0] ?? null) : null;
+  const { buildSlots, weaponSlot } = splitPerkSlots(trap.perkSlots);
+  const weaponPerk = weaponSlot ? (selectedPerks[weaponSlot.slot] ?? weaponSlot.availablePerks[0] ?? null) : null;
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -262,11 +294,11 @@ export default function TrapPage() {
               <div className="flex items-start gap-4">
                 <div className="grid min-w-0 flex-1 grid-cols-[3fr_3fr_3fr] items-start gap-4">
                   <div>
-                    <TrapTierSelector trap={trap} tier={tier} level={level} offensive={offensive} onTierChange={setTier} onLevelChange={setLevel} onOffensiveChange={setOffensive} />
+                    <TrapTierSelector trap={trap} tier={tier} level={level} offensive={offensive} onTierChange={setTier} onLevelChange={setLevel} onOffensiveChange={setOffensive} offensiveLocal={offensiveLocal} onOffensiveReset={resetOffensive} />
                     <TrapStatsColumn baseStats={baseStats} modifiedStats={modifiedStats} loading={statsLoading} />
                   </div>
-                  <BuildColumn slots={trap.perkSlots.slice(0, -1)} selectedPerks={selectedPerks} onSelect={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} onHover={setPreviewPerk} onResetAll={() => setSelectedPerks({})} />
-                  <EffectsColumn tierData={tierData} slots={trap.perkSlots.slice(0, -1)} selectedPerks={selectedPerks} onPerkChange={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} isRanged={false} weaponPerk={weaponPerk} weaponPerkLevel={lastSlot?.unlockLevel} />
+                  <BuildColumn slots={buildSlots} selectedPerks={selectedPerks} onSelect={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} onHover={setPreviewPerk} onResetAll={() => setSelectedPerks({})} />
+                  <EffectsColumn tierData={tierData} slots={buildSlots} selectedPerks={selectedPerks} onPerkChange={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} isRanged={false} weaponPerk={weaponPerk} weaponPerkLevel={weaponSlot?.unlockLevel} />
                 </div>
 
                 <div className="mx-6 w-px self-stretch bg-border/50" />
@@ -279,7 +311,7 @@ export default function TrapPage() {
 
             {/* Mobile */}
             <div className="px-4 py-4 lg:hidden">
-              <TrapTierSelector trap={trap} tier={tier} level={level} offensive={offensive} onTierChange={setTier} onLevelChange={setLevel} onOffensiveChange={setOffensive} />
+              <TrapTierSelector trap={trap} tier={tier} level={level} offensive={offensive} onTierChange={setTier} onLevelChange={setLevel} onOffensiveChange={setOffensive} offensiveLocal={offensiveLocal} onOffensiveReset={resetOffensive} />
               <Tabs defaultValue="build" className="mt-3">
                 <TabsList variant="line" className="mb-4 w-full">
                   <TabsTrigger value="build">Build</TabsTrigger>
@@ -288,13 +320,13 @@ export default function TrapPage() {
                   <TabsTrigger value="info">Info</TabsTrigger>
                 </TabsList>
                 <TabsContent value="build">
-                  <BuildColumn slots={trap.perkSlots.slice(0, -1)} selectedPerks={selectedPerks} onSelect={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} onHover={setPreviewPerk} onResetAll={() => setSelectedPerks({})} />
+                  <BuildColumn slots={buildSlots} selectedPerks={selectedPerks} onSelect={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} onHover={setPreviewPerk} onResetAll={() => setSelectedPerks({})} />
                 </TabsContent>
                 <TabsContent value="stats">
                   <TrapStatsColumn baseStats={baseStats} modifiedStats={modifiedStats} loading={statsLoading} />
                 </TabsContent>
                 <TabsContent value="effects">
-                  <EffectsColumn tierData={tierData} slots={trap.perkSlots.slice(0, -1)} selectedPerks={selectedPerks} onPerkChange={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} isRanged={false} weaponPerk={weaponPerk} weaponPerkLevel={lastSlot?.unlockLevel} />
+                  <EffectsColumn tierData={tierData} slots={buildSlots} selectedPerks={selectedPerks} onPerkChange={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} isRanged={false} weaponPerk={weaponPerk} weaponPerkLevel={weaponSlot?.unlockLevel} />
                 </TabsContent>
                 <TabsContent value="info">
                   <TrapInfoColumn trap={trap} tierData={tierData} />
@@ -311,7 +343,7 @@ export default function TrapPage() {
             trap={trap}
             tierData={tierData}
             selectedPerks={selectedPerks}
-            slots={trap.perkSlots.slice(0, -1)}
+            slots={buildSlots}
             baseStats={baseStats}
             modifiedStats={modifiedStats}
             sharePath={buildSharePath()}
