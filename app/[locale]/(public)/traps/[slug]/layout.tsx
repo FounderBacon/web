@@ -1,27 +1,13 @@
 import type { Metadata } from "next"
-import { notFound } from "next/navigation"
 import { JsonLd } from "@/components/common/JsonLd"
-import { ApiError } from "@/lib/api/client"
-import { fetchTrap } from "@/lib/api/traps"
 import { isValidLocale, type Locale } from "@/lib/i18n"
 import { breadcrumbSchema, thingPageSchema } from "@/lib/jsonld"
 import { itemDescription, itemTitle, nameFromSlug, pageAlternates, socialMetadata } from "@/lib/seo"
-import type { TrapDetail } from "@/lib/types/trap"
+import { getTrap } from "@/lib/trap-data"
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>
   children: React.ReactNode
-}
-
-// Fetch dedupe par Next entre generateMetadata et le layout.
-async function getTrap(slug: string): Promise<TrapDetail | null> {
-  try {
-    return await fetchTrap(slug)
-  } catch (error) {
-    // Slug inconnu : vraie page 404 (noindex) ; API down : metadonnees derivees du slug.
-    if (error instanceof ApiError && error.status === 404) notFound()
-    return null
-  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
