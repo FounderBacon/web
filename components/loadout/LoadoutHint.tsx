@@ -26,6 +26,9 @@ export function LoadoutHint({ open, onDismiss, onOpenLoadout, children }: Loadou
         onOpenAutoFocus={(e) => e.preventDefault()}
         onEscapeKeyDown={onDismiss}
         className="w-72"
+        // Google ne doit jamais reprendre ce texte comme extrait : sans description
+        // propre, il l'affichait sous le titre de /search/traps dans les resultats.
+        data-nosnippet
       >
         <button
           type="button"

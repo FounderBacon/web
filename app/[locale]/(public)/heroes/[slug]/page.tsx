@@ -11,7 +11,7 @@ import { abilityIcon, perkIcon, teamPerkIcon } from "@/lib/cdn";
 import { RARITY_BORDER, RARITY_DECO, RARITY_TEXT } from "@/lib/constants";
 import { isValidLocale, type Locale } from "@/lib/i18n";
 import { breadcrumbSchema, thingPageSchema } from "@/lib/jsonld";
-import { itemDescription, itemTitle, nameFromSlug, pageAlternates } from "@/lib/seo";
+import { itemDescription, itemTitle, nameFromSlug, pageAlternates, socialMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/common/JsonLd";
 
 export const dynamic = "force-dynamic";
@@ -35,11 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: itemTitle(hero.name),
       description,
-      openGraph: {
-        title: `${hero.name} | FounderBacon`,
-        description,
-        type: "article",
-      },
+      ...socialMetadata({ locale, path: `/heroes/${slug}`, title: `${hero.name} | FounderBacon`, description }),
       alternates,
     };
   } catch {
