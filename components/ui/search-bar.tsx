@@ -3,6 +3,7 @@
 import { Search } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SearchDialog } from "@/components/ui/search-dialog"
+import { trackEvent } from "@/lib/analytics"
 import type { Locale } from "@/lib/i18n"
 
 interface SearchBarProps {
@@ -20,6 +21,7 @@ export function SearchBar({ locale, variant = "desktop", onNavigate }: SearchBar
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault()
+        trackEvent("search_open", { via: "shortcut" })
         setOpen(true)
       }
     }
@@ -29,6 +31,7 @@ export function SearchBar({ locale, variant = "desktop", onNavigate }: SearchBar
 
   function handleOpen() {
     onNavigate?.()
+    trackEvent("search_open", { via: "click" })
     setOpen(true)
   }
 
