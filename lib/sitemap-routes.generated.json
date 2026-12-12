@@ -1,0 +1,23 @@
+{
+  "static": [
+    "",
+    "/changelog",
+    "/hero-loadout",
+    "/privacy",
+    "/roadmap",
+    "/search",
+    "/search/heroes",
+    "/search/survivors",
+    "/search/traps",
+    "/search/weapons",
+    "/weapons/compare"
+  ],
+  "dynamic": [
+    "/changelog/[version]",
+    "/heroes/[slug]",
+    "/survivor-leads/[slug]",
+    "/survivors/[slug]",
+    "/traps/[slug]",
+    "/weapons/[type]/[slug]"
+  ]
+}
