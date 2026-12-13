@@ -24,7 +24,7 @@
     "ratingLabel": "Rate your experience (optional)",
     "pseudoLabel": "Display name (optional)",
     "pseudoPlaceholder": "How should we call you?",
-    "pseudoHint": "If you are logged in, your Epic display name is used by default.",
+    "pseudoHint": "Shown to us with your message. Leave it empty to stay anonymous.",
     "emailLabel": "Email (optional)",
     "emailPlaceholder": "you@example.com",
     "emailHint": "Only if you want a reply. Never used for anything else.",
@@ -213,7 +213,7 @@
   },
   "privacy": {
     "title": "PRIVACY POLICY",
-    "lastUpdated": "Last updated: May 23, 2026"
+    "lastUpdated": "Last updated: December 13, 2026"
   },
   "dashboard": {
     "title": "Dashboard"

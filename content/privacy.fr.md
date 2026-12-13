@@ -20,11 +20,12 @@ FounderBacon ("nous", "notre") exploite le site founderbacon.com et l'API Founde
 
 Lorsque vous envoyez un retour via la page /feedback, nous collectons :
 
-- Le sujet, le message, et une note optionnelle (1 a 5).
-- Un pseudo et une adresse e-mail de contact, uniquement si vous les renseignez. Si vous etes connecte via Epic Games, votre nom d'affichage Epic est utilise par defaut.
-- Jusqu'a quatre images (captures d'ecran) que vous choisissez de joindre.
-- L'URL de la page d'ou vous avez soumis le retour, le contexte de la ressource concernee (parametre `scope`), votre user agent et votre langue, attaches automatiquement pour nous aider a reproduire les bugs.
-- Une version hachee de votre adresse IP, utilisee uniquement pour la limitation de debit (5 soumissions par heure par IP). Aucune adresse IP brute n'est stockee.
+- Le type de message (bug, idee de fonctionnalite, correction de donnees, general ou compliment), un sujet et un message, et une note optionnelle (1 a 5).
+- Un pseudo et une adresse e-mail de contact, uniquement si vous les renseignez.
+- Des informations attachees automatiquement pour nous aider a reproduire les bugs : la page d'ou vous avez envoye le retour, l'element concerne (parametre `scope`), votre langue, une courte description de votre navigateur et de votre systeme (par exemple "macOS · Chrome"), la version du site et l'environnement.
+- Les captures d'ecran et autres pieces jointes ne sont pas acceptees.
+
+Votre message est envoye a notre propre service de retours (clarity.lucasraffalli.com), qui l'enregistre comme une entree dans notre espace Notion et nous previent par e-mail. Si vous indiquez une adresse e-mail, nous pouvons vous envoyer un accuse de reception. Le service de retours utilise votre adresse IP uniquement en memoire, pour limiter les envois (5 par 10 minutes par adresse IP) ; elle n'est pas enregistree.
 
 Le contenu des feedbacks n'est pas public. Il est lu uniquement par l'equipe FounderBacon pour le triage et l'amelioration du service.
 
@@ -36,6 +37,10 @@ Nous collectons des evenements d'usage anonymes et agreges pour comprendre quels
 - Les calculs de stats quand vous utilisez les outils de build (`weapon.calculated`, `trap.calculated`).
 
 Ces evenements contiennent uniquement le type d'action et le slug de l'item concerne. Ils ne contiennent aucune information personnelle, aucun identifiant de compte, ni jeton de session.
+
+**Mesure d'audience du site :**
+
+Nous utilisons aussi un outil de mesure d'audience auto-heberge, qui tourne sur notre propre serveur et n'est pas exploite par un tiers, pour comprendre comment le site est utilise. Il enregistre les pages vues (la page, y compris ses parametres d'URL comme les options d'un build partage, et le site qui vous a envoye), votre localisation approximative (pays ou region) et des informations techniques sur votre navigateur, votre systeme et votre appareil. Il n'utilise pas de cookies. Il enregistre aussi quelques evenements, chacun avec seulement le type d'item et son slug : lien de partage copie, QR code ouvert, capture d'ecran telechargee, item ajoute au comparateur, recherche ouverte, clic sur le lien de la documentation de l'API, et invitation a donner son avis cliquee ou fermee.
 
 ## 3. Utilisation de vos informations
 
@@ -56,10 +61,13 @@ Nous ne vendons, n'echangeons ni ne louons vos informations personnelles a des t
 - Lorsque la loi ou une procedure judiciaire l'exige
 - Pour proteger nos droits et notre securite
 - Avec votre consentement explicite
+- Avec les prestataires qui nous aident a faire fonctionner le formulaire de retours (voir section 5), qui traitent les donnees uniquement pour notre compte
 
 ## 5. Stockage des donnees et infrastructure
 
-- Vos donnees de compte, vos feedbacks et les evenements d'usage sont stockes sur les serveurs MongoDB Atlas, avec des connexions chiffrees et une authentification securisee.
+- Vos donnees de compte et les evenements d'usage sont stockes sur les serveurs MongoDB Atlas, avec des connexions chiffrees et une authentification securisee.
+- Les messages de feedback sont stockes dans Notion (notion.so), dans notre espace d'equipe, et nos notifications et accuses de reception par e-mail passent par Resend (resend.com). Voir leurs politiques de confidentialite.
+- Les donnees de mesure d'audience sont stockees sur notre propre serveur.
 - Les ressources statiques (icones, images, captures) sont servies depuis notre CDN a cdn.founderbacon.com.
 - Le site lui-meme est heberge sur Vercel, qui peut collecter des metadonnees basiques de requete (IP, user agent, horodatages) dans ses journaux serveur pour des raisons operationnelles. Voir vercel.com/legal/privacy-policy.
 
@@ -69,7 +77,7 @@ Vous pouvez :
 
 - Demander l'acces aux donnees que nous stockons a votre sujet
 - Demander la suppression de votre compte et de toutes les donnees associees
-- Demander la suppression des feedbacks que vous avez soumis, s'ils peuvent etre identifies (fournissez l'ID de soumission ou l'email de contact utilise)
+- Demander la suppression des feedbacks que vous avez soumis, s'ils peuvent etre identifies (fournissez l'e-mail de contact utilise, ou le sujet et la date de votre message)
 - Retirer votre consentement a tout moment en supprimant votre compte
 
 Pour exercer ces droits, contactez-nous a [contact@founderbacon.com](mailto:contact@founderbacon.com).
@@ -82,6 +90,7 @@ Pour exercer ces droits, contactez-nous a [contact@founderbacon.com](mailto:cont
 
 - Votre loadout de heros sauvegarde (commander, support, team perks, offensif F.O.R.T.).
 - Vos preferences UI comme l'etat ferme du bandeau d'environnement staging.
+- L'etat de l'invitation "partagez votre experience" (combien de fois vous etes venu, et jusqu'a quand elle reste masquee).
 
 Ces donnees de stockage local ne quittent jamais votre appareil et ne sont jamais transmises a nos serveurs.
 
