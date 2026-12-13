@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/ui/navbar"
 import { Footer } from "@/components/ui/footer"
+import { FeedbackNudge } from "@/components/feedback/FeedbackPrompt"
 import { CompareBar } from "@/components/weapons/compare/CompareBar"
 import { CompareI18nProvider } from "@/lib/compare/i18n"
 import { getDictionary, isValidLocale } from "@/lib/i18n"
@@ -24,6 +25,7 @@ export default async function PublicLayout({ children, params }: Readonly<{ chil
         {!beforeLaunch && <Navbar locale={locale} dict={dict} />}
         <main id="main" className="flex-1">{children}</main>
         {!beforeLaunch && <CompareBar />}
+        {!beforeLaunch && <FeedbackNudge />}
         {!beforeLaunch && <Footer locale={locale} dict={dict} />}
       </div>
     </CompareI18nProvider>
