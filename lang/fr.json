@@ -24,7 +24,7 @@
     "ratingLabel": "Note ton experience (optionnel)",
     "pseudoLabel": "Nom affiche (optionnel)",
     "pseudoPlaceholder": "Comment tu veux qu'on t'appelle ?",
-    "pseudoHint": "Si tu es connecte, ton pseudo Epic est utilise par defaut.",
+    "pseudoHint": "Nous le voyons avec ton message. Laisse vide pour rester anonyme.",
     "emailLabel": "Email (optionnel)",
     "emailPlaceholder": "toi@exemple.com",
     "emailHint": "Uniquement si tu veux une reponse. Jamais utilise pour autre chose.",
@@ -213,7 +213,7 @@
   },
   "privacy": {
     "title": "POLITIQUE DE CONFIDENTIALITE",
-    "lastUpdated": "Derniere mise a jour : 23 mai 2026"
+    "lastUpdated": "Derniere mise a jour : 13 decembre 2026"
   },
   "dashboard": {
     "title": "Tableau de bord"
