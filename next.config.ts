@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Version du site, jointe aux retours envoyes a Clarity (lib/api/feedback.ts).
+  // npm la pose dans npm_package_version quand on passe par `npm run dev|build`.
+  env: {
+    NEXT_PUBLIC_APP_VERSION: process.env.npm_package_version ?? "",
+  },
   images: {
     remotePatterns: [
       {

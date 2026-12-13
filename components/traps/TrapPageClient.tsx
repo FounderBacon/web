@@ -23,6 +23,7 @@ import { BuildColumn } from "@/components/weapons/BuildColumn";
 import { EffectsColumn } from "@/components/weapons/EffectsColumn";
 import { useOffensive } from "@/lib/loadout/useOffensive";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { FeedbackPrompt } from "@/components/feedback/FeedbackPrompt";
 
 // `fallback` : contenu rendu cote serveur (TrapSeoContent), affiche pendant le
 // chargement a la place d'un spinner. C'est lui que lisent les robots.
@@ -338,6 +339,8 @@ export function TrapPageClient({ fallback }: { fallback?: React.ReactNode }) {
             </div>
           </>
         )}
+
+        <FeedbackPrompt scope={`trap/${trap.slug}`} />
 
         {trap && tierData && (
           <TrapScreenshotDialog

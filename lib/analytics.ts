@@ -14,6 +14,8 @@ export type AnalyticsEventName =
   | "compare_add" // fiche ajoutee au comparateur
   | "search_open" // recherche ouverte (clic ou Ctrl/Cmd+K)
   | "api_docs_click" // clic sur le lien API du menu
+  | "feedback_prompt_click" // clic sur une invitation a donner son avis (source: nudge | inline)
+  | "feedback_prompt_dismiss" // invitation fermee ("plus tard")
 
 export type AnalyticsProps = Record<string, string | number | boolean>
 

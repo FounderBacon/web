@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Check, ChevronDown, Plus, Share2, Trash2 } from "lucide-react"
 import { SectionContainer } from "@/components/public/SectionContainer"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { FeedbackPrompt } from "@/components/feedback/FeedbackPrompt"
 import { Button } from "@/components/ui/button"
 import { CompareCard } from "@/components/weapons/compare/CompareCard"
 import { CompareRadar } from "@/components/weapons/compare/CompareRadar"
@@ -437,6 +438,7 @@ export default function WeaponComparePage() {
             </div>
           </div>
         </div>
+        <FeedbackPrompt scope="compare" />
       </SectionContainer>
     </TooltipProvider>
   )

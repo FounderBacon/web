@@ -39,6 +39,8 @@ export interface CalculatedStats {
   dps: number
   critDps: number
   avgDps: number
+  // DPS moyen avec rechargement. Absent quand l'arme n'a pas de chargeur (melee).
+  sustainedDps?: number
   headshotDamage: number
   headshotDps: number
   critHeadshot: number
@@ -92,4 +94,8 @@ export interface CalculatedResponse {
   material: string
   levelRange: { min: number; max: number }
   stats: CalculatedStats
+  // Present quand un loadout de heros est envoye. `notes` liste les hypotheses
+  // faites sur certains perks (moyenne d'un buff a decroissance, probabilite
+  // de declenchement ignoree).
+  heroBonuses?: { notes?: string[] }
 }

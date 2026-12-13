@@ -18,6 +18,8 @@ interface StatsColumnProps {
   modifiedStats: CalculatedStats | null
   isRanged: boolean
   loading?: boolean
+  // Hypotheses du calcul sur les perks de heros (voir CalculatedResponse.heroBonuses).
+  notes?: string[]
 }
 
 const BASIC_STATS_RANGED = ["damage", "dps", "firingRate", "clipSize", "reloadTime", "durability"] as const
@@ -29,7 +31,7 @@ const AMMO_STATS = ["maxSpareAmmo", "ammoCost"] as const
 const DURABILITY_STATS = ["durability", "durabilityPerUse", "totalShots", "totalHits"] as const
 const MELEE_STATS = ["attackSpeed", "swingTime", "swingPlaySpeed", "range", "coneAngle", "conePitch"] as const
 
-export function StatsColumn({ baseStats, heroStats, modifiedStats, isRanged, loading }: StatsColumnProps) {
+export function StatsColumn({ baseStats, heroStats, modifiedStats, isRanged, loading, notes }: StatsColumnProps) {
   if (!baseStats || !modifiedStats) {
     return (
       <div className="overflow-hidden border border-border/50">
@@ -53,6 +55,8 @@ export function StatsColumn({ baseStats, heroStats, modifiedStats, isRanged, loa
     { label: "DPS", value: modifiedStats.dps, base: baseStats.dps },
     { label: "Crit DPS", value: modifiedStats.critDps, base: baseStats.critDps },
     { label: "Avg DPS", value: modifiedStats.avgDps, base: baseStats.avgDps },
+    // Avec rechargement : le chargeur se vide, puis on recharge. Absent en melee.
+    { label: "Sustained DPS", value: modifiedStats.sustainedDps as number, base: baseStats.sustainedDps as number },
     { label: "HS DPS", value: modifiedStats.headshotDps, base: baseStats.headshotDps },
     { label: "Hit", value: modifiedStats.damage, base: baseStats.damage },
     { label: "Crit Hit", value: modifiedStats.damage * (1 + modifiedStats.critDamageMultiplier / 100), base: baseStats.damage * (1 + baseStats.critDamageMultiplier / 100) },
@@ -108,6 +112,13 @@ export function StatsColumn({ baseStats, heroStats, modifiedStats, isRanged, loa
                       <DpsStatRow key={m.label} label={m.label} value={m.value} base={m.base} suffix={m.suffix} />
                     ))}
                   </div>
+                  {notes && notes.length > 0 && (
+                    <ul className="mt-3 space-y-1 border-t border-border/50 pt-2 text-[11px] leading-snug text-muted-foreground">
+                      {notes.map((n) => (
+                        <li key={n}>{n}</li>
+                      ))}
+                    </ul>
+                  )}
                 </AccordionContent>
               </AccordionItem>
             )

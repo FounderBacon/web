@@ -1,9 +1,6 @@
 "use client"
 
-import { Activity, MessageSquare, Shield, Sparkles, Wrench } from "lucide-react"
-import { useEffect, useState } from "react"
-import { fetchFeedbackCount } from "@/lib/api/feedback"
-import type { FeedbackPublicCount } from "@/lib/types/feedback"
+import { MessageSquare, Shield, Sparkles, Wrench } from "lucide-react"
 import type en from "@/lang/en.json"
 
 interface Props {
@@ -12,22 +9,6 @@ interface Props {
 }
 
 export function FeedbackSidebar({ t, scope }: Props) {
-  const [count, setCount] = useState<FeedbackPublicCount | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    fetchFeedbackCount()
-      .then((c) => {
-        if (!cancelled) setCount(c)
-      })
-      .catch(() => {
-        // silent : sidebar reste sans count
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
   return (
     <aside className="flex flex-col gap-4 md:sticky md:top-24 md:max-h-[calc(100vh-6rem)] md:self-start md:overflow-y-auto md:pr-1">
       {/* Scope actif */}
@@ -41,18 +22,6 @@ export function FeedbackSidebar({ t, scope }: Props) {
           </p>
         </div>
       )}
-
-      {/* Stats publiques */}
-      <div className="border border-border/50 bg-card/40 p-5">
-        <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-          <Activity className="size-3" />
-          {t.sidebarStatsTitle}
-        </p>
-        <p className="mt-2 font-burbank text-3xl uppercase leading-none text-foreground">
-          {count ? count.total.toLocaleString() : "—"}
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">{t.sidebarStatsCount}</p>
-      </div>
 
       {/* How it works */}
       <div className="border border-border/50 bg-card/40 p-5">

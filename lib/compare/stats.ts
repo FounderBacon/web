@@ -46,7 +46,7 @@ export const COMPARE_GROUPS: CompareStatGroup[] = [
     // crit. La voir en second, derriere un "DPS" immobile, donnait
     // l'impression que le comparateur ignorait le crit.
     label: "Damage",
-    keys: ["damage", "avgDps", "dps", "critDps", "headshotDps", "critHeadshot", "headshotDamage"],
+    keys: ["damage", "avgDps", "sustainedDps", "dps", "critDps", "headshotDps", "critHeadshot", "headshotDamage"],
   },
   {
     label: "Crit",
@@ -98,6 +98,7 @@ export const COMPARE_STAT_LABELS: Record<string, string> = {
   heroDpsGainPercent: "DPS added by hero (%)",
   critDps: "DPS (all crits)",
   avgDps: "DPS (with crit)",
+  sustainedDps: "DPS (with reload)",
   headshotDps: "DPS (headshots)",
   headshotDamage: "Headshot Damage",
   critHeadshot: "Crit Headshot",
@@ -132,6 +133,7 @@ export const COMPARE_STAT_DESC: Record<string, string> = {
   critGain: "Average damage the critical hits actually add, crit chance applied to crit multiplier. A high chance on a weak multiplier is worth no more than a huge multiplier that never triggers.",
   dps: "Sustained damage per second, without any critical hit. A crit perk does not change this number.",
   avgDps: "Damage per second averaged over time, weighted by crit chance and crit multiplier. The closest to real play.",
+  sustainedDps: "The same average, but counting reloads: the weapon fires until the magazine is empty, then reloads. A better measure for a fight that outlasts one magazine, and it penalises slow reloads.",
   critDps: "Damage per second if every hit were a critical hit. An upper bound, not a realistic figure.",
   headshotDps: "Damage per second if every hit were a headshot.",
   critHeadshot: "Damage of a single hit that is both a critical hit and a headshot.",

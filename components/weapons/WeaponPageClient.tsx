@@ -32,6 +32,7 @@ import { EffectsColumn } from "@/components/weapons/EffectsColumn";
 import { HeroBonusSection } from "@/components/weapons/HeroBonusSection";
 import { InfoColumn } from "@/components/weapons/InfoColumn";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { FeedbackPrompt } from "@/components/feedback/FeedbackPrompt";
 
 // Listes vides stables : un `?? []` en ligne changerait de reference a chaque
 // rendu et relancerait la synchronisation de l'URL en boucle.
@@ -76,6 +77,8 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
   const [baseStats, setBaseStats] = useState<CalculatedStats | null>(null);
   const [heroStats, setHeroStats] = useState<CalculatedStats | null>(null);
   const [modifiedStats, setModifiedStats] = useState<CalculatedStats | null>(null);
+  // Hypotheses faites sur les perks de heros (buff a decroissance, chance de declenchement).
+  const [heroNotes, setHeroNotes] = useState<string[]>([]);
   const [statsLoading, setStatsLoading] = useState(false);
   const calcAbortRef = useRef<AbortController | null>(null);
   const trackCalcRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -285,6 +288,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
         setBaseStats(rawBase);
         setHeroStats(withHero);
         setModifiedStats(withPerks);
+        setHeroNotes((perksRes ?? heroRes)?.heroBonuses?.notes ?? []);
 
         // Track calculated debounced (1.5s) — evite de spammer a chaque tweak
         if (trackCalcRef.current) clearTimeout(trackCalcRef.current);
@@ -513,7 +517,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
                 <div className="grid min-w-0 flex-1 grid-cols-[3fr_3fr_3fr] items-start gap-4">
                   <div>
                     <TierSelector weapon={weapon} tier={tier} material={material} hasSplit={hasSplit} level={level} offensive={offensive} onTierChange={setTier} onMaterialChange={setMaterial} onLevelChange={setLevel} onOffensiveChange={setOffensive} offensiveLocal={offensiveLocal} onOffensiveReset={resetOffensive} />
-                    <StatsColumn baseStats={baseStats} heroStats={heroStats} modifiedStats={modifiedStats} isRanged={isRanged} loading={statsLoading} />
+                    <StatsColumn baseStats={baseStats} heroStats={heroStats} modifiedStats={modifiedStats} isRanged={isRanged} loading={statsLoading} notes={heroNotes} />
                   </div>
                   <BuildColumn slots={buildSlots} selectedPerks={selectedPerks} onSelect={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} onHover={setPreviewPerk} onResetAll={() => setSelectedPerks({})} />
                   <EffectsColumn tierData={tierData} slots={buildSlots} selectedPerks={selectedPerks} onPerkChange={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} isRanged={isRanged} weaponPerk={weaponPerk} weaponPerkLevel={weaponSlot?.unlockLevel} heroBonus={<HeroBonusSection localHero={localHero} onLocalHeroChange={setLocalHero} context={editing ? "column" : "weapon"} />} />
@@ -541,7 +545,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
                   <BuildColumn slots={buildSlots} selectedPerks={selectedPerks} onSelect={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} onHover={setPreviewPerk} onResetAll={() => setSelectedPerks({})} />
                 </TabsContent>
                 <TabsContent value="stats">
-                  <StatsColumn baseStats={baseStats} modifiedStats={modifiedStats} isRanged={isRanged} loading={statsLoading} />
+                  <StatsColumn baseStats={baseStats} modifiedStats={modifiedStats} isRanged={isRanged} loading={statsLoading} notes={heroNotes} />
                 </TabsContent>
                 <TabsContent value="effects">
                   <EffectsColumn tierData={tierData} slots={buildSlots} selectedPerks={selectedPerks} onPerkChange={(slot, perk) => setSelectedPerks((prev) => ({ ...prev, [slot]: perk }))} isRanged={isRanged} weaponPerk={weaponPerk} weaponPerkLevel={weaponSlot?.unlockLevel} heroBonus={<HeroBonusSection localHero={localHero} onLocalHeroChange={setLocalHero} context={editing ? "column" : "weapon"} />} />
@@ -553,6 +557,8 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
             </div>
           </>
         )}
+
+        <FeedbackPrompt scope={`weapon/${weapon.slug}`} />
 
         {weapon && tierData && <ScreenshotDialog open={screenshotOpen} onOpenChange={setScreenshotOpen} weapon={weapon} tierData={tierData} selectedPerks={selectedPerks} slots={buildSlots} isRanged={isRanged} baseStats={baseStats} heroStats={heroStats} modifiedStats={modifiedStats} commander={shownCommander} support={shownSupport} teamPerks={shownTeamPerks} sharePath={buildSharePath()} />}
       </SectionContainer>
