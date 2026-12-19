@@ -18,7 +18,7 @@ interface CompareToggleProps {
  *
  * Avant, on ne pouvait alimenter le comparateur que depuis la fiche d'une arme :
  * comparer trois armes obligeait a ouvrir trois pages, alors que c'est dans la
- * liste qu'on les survole. L'arme est ajoutee avec son build par defaut — le
+ * liste qu'on les survole. L'arme est ajoutee avec son build par defaut - le
  * reglage fin reste a faire via "Edit build".
  *
  * Le bouton est un frere de la carte, jamais un enfant : la carte est un lien,

@@ -51,7 +51,7 @@ function sameRef(a: WeaponRef, b: WeaponRef): boolean {
 }
 
 // Deux colonnes peuvent porter la meme arme : comparer deux builds d'un meme
-// fusil — un perk change, un tier de plus — est un usage central du
+// fusil - un perk change, un tier de plus - est un usage central du
 // comparateur, et c'est meme la seule facon de mesurer ce que vaut ce perk.
 // L'identite d'une entree est donc l'arme ET son build, pas l'arme seule.
 /**
@@ -133,7 +133,7 @@ export const useCompare = create<CompareState & CompareActions>()(
  * Presence d'une arme dans le comparateur, du point de vue du build affiche :
  *
  *  - "exact"       : ce build precis y est deja, le reajouter ne ferait rien ;
- *  - "other-build" : l'arme y est, mais avec une autre configuration — l'ajouter
+ *  - "other-build" : l'arme y est, mais avec une autre configuration - l'ajouter
  *                    cree une seconde colonne, ce qui est le but ;
  *  - "absent"      : pas dans le comparateur.
  *

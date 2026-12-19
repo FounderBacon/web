@@ -4,13 +4,13 @@ import type { CSSProperties } from "react"
  * Grille partagee par toutes les surfaces du comparateur (en-tete de colonnes,
  * tableau de stats, modal rapide).
  *
- * Deux formes coexistent, choisies en CSS et non en JS — un layout decide par
+ * Deux formes coexistent, choisies en CSS et non en JS - un layout decide par
  * `window.innerWidth` differerait entre le rendu serveur et le premier rendu
  * client, ce que React signale comme une erreur d'hydratation :
  *
  *  - sous `md` : les valeurs occupent toute la largeur en N colonnes egales,
  *    le libelle de la stat passe au-dessus. C'est ce qui supprime le scroll
- *    horizontal — et avec lui le fait que le libelle sortait de l'ecran,
+ *    horizontal - et avec lui le fait que le libelle sortait de l'ecran,
  *    laissant des chiffres qu'on ne pouvait plus rattacher a une stat.
  *  - a partir de `md` : une colonne de libelles suivie des N colonnes de valeurs.
  *

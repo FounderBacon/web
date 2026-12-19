@@ -62,7 +62,7 @@ export const RARITY_GRADIENT: Record<string, string> = {
   diamond: "from-diamond/15",
 }
 
-// Fond sombre teinte par rarete (avec hover) — utilise la variante -dark a 65%
+// Fond sombre teinte par rarete (avec hover) - utilise la variante -dark a 65%
 export const RARITY_BG_DARK: Record<string, string> = {
   common: "bg-common-dark/65 hover:bg-common-dark",
   uncommon: "bg-uncommon-dark/65 hover:bg-uncommon-dark",

@@ -22,7 +22,7 @@ function formatCount(n: number | undefined): string | null {
 
 function buildCategories(locale: Locale, counters: ItemCounters | null): HubCategory[] {
   const weaponsTotal = counters ? counters.ranged + counters.melee : undefined
-  // Survivors temporairement masques (soft-delete) — code conserve pour reactivation future
+  // Survivors temporairement masques (soft-delete) - code conserve pour reactivation future
   return [
     { key: "weapons",   href: `/${locale}/search/weapons`, count: formatCount(weaponsTotal),     version: "v0.2.0", available: true  },
     { key: "traps",     href: `/${locale}/search/traps`,   count: formatCount(counters?.trap),   version: "v0.2.0", available: true  },
@@ -122,7 +122,7 @@ function HubCard({ cat, title, subtitle, topics, availableLabel, comingSoonLabel
         <div className="relative z-10 flex flex-col items-center text-center">
           {cat.available ? (
             <>
-              <span className="font-burbank text-6xl uppercase leading-none text-foreground md:text-7xl">{cat.count ?? "—"}</span>
+              <span className="font-burbank text-6xl uppercase leading-none text-foreground md:text-7xl">{cat.count ?? "-"}</span>
               <span className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">{itemsLabel}</span>
             </>
           ) : (

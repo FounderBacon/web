@@ -3,7 +3,7 @@ import type { Perk } from "@/lib/types/weapon"
 
 // Le site n'a pas d'icones de perk d'arme : un glyphe par famille d'effet tient
 // lieu de repere visuel. Reconnaissable d'un coup d'oeil, il ne dit pas lequel
-// des perks de la famille c'est — le nom reste dans l'infobulle.
+// des perks de la famille c'est - le nom reste dans l'infobulle.
 const GLYPHS: [RegExp, (className?: string) => React.ReactElement][] = [
   [/crit[-_ ]?(chance|rating)/, (c) => <Crosshair className={c} aria-hidden />],
   [/crit[-_ ]?(damage|multi)/, (c) => <Zap className={c} aria-hidden />],

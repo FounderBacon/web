@@ -319,7 +319,7 @@ export function FeedbackForm({ t, scope }: Props) {
           <dt className="font-semibold uppercase tracking-wider text-muted-foreground">
             {t.contextUrl}
           </dt>
-          <dd className="truncate text-foreground">{pageUrl || "—"}</dd>
+          <dd className="truncate text-foreground">{pageUrl || "-"}</dd>
           <dt className="font-semibold uppercase tracking-wider text-muted-foreground">Env</dt>
           <dd className="truncate text-foreground">{ENVIRONMENT}</dd>
         </dl>

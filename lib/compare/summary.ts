@@ -5,8 +5,8 @@ import type { Perk, PerkSlot } from "@/lib/types/shared"
  * Resume lisible des perks d'une colonne du comparateur.
  *
  * Un simple compteur ("1p") suffisait tant qu'une arme n'occupait qu'une
- * colonne. Des lors qu'on compare la meme arme declinee par perk — l'usage
- * meme du comparateur — trois colonnes affichaient "T5 / Ore / Lv50 / 1p"
+ * colonne. Des lors qu'on compare la meme arme declinee par perk - l'usage
+ * meme du comparateur - trois colonnes affichaient "T5 / Ore / Lv50 / 1p"
  * a l'identique : on ne savait plus quel perk etait dans quelle colonne.
  */
 

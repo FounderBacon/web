@@ -80,7 +80,7 @@ export default function WeaponComparePage() {
   //
   // Le premier rendu (SSR puis hydratation) ne peut se baser que sur l'URL :
   // le store persist lit le localStorage, invisible cote serveur, donc s'en
-  // servir ici desynchronise le HTML serveur du premier rendu client — React
+  // servir ici desynchronise le HTML serveur du premier rendu client - React
   // le detecte comme une erreur d'hydratation et rejoue tout l'arbre. Le
   // store n'est repris qu'apres coup, dans l'effet ci-dessous.
   const initialEntries = useRef<CompareEntry[]>(urlEntries.current)
@@ -97,7 +97,7 @@ export default function WeaponComparePage() {
   //
   // Lecture unique et volontaire, via getState() : cette page ecrit dans le
   // store a chaque changement de colonne. S'abonner a `entries` ferait
-  // reinjecter cette ecriture dans le rendu — c'est ce qui bouclait a l'infini.
+  // reinjecter cette ecriture dans le rendu - c'est ce qui bouclait a l'infini.
   useLayoutEffect(() => {
     if (urlEntries.current.length > 0) return
     const stored = useCompare.getState().entries
@@ -400,7 +400,7 @@ export default function WeaponComparePage() {
               const leadsText =
                 comparableCount >= 2 && column?.score != null && verdict.decidedGroups > 0
                   ? column.leads.length > 0
-                    ? `${fmt(t.leads, { count: column.leads.length, total: verdict.decidedGroups })} — ${column.leads.join(", ")}`
+                    ? `${fmt(t.leads, { count: column.leads.length, total: verdict.decidedGroups })} - ${column.leads.join(", ")}`
                     : fmt(t.leadsNone, { total: verdict.decidedGroups })
                   : undefined
               return (

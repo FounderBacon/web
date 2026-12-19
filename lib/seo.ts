@@ -36,7 +36,7 @@ const RARITY_SUFFIXES = new Set([
 
 // Fallback quand l'API ne repond pas : derive un nom lisible du slug.
 // `stripRarity` retire le suffixe de rarete, mais seulement s'il en est
-// vraiment un — contrairement a un strip aveugle du dernier mot, qui
+// vraiment un - contrairement a un strip aveugle du dernier mot, qui
 // amputait les noms se terminant autrement.
 export function nameFromSlug(slug: string, options?: { stripRarity?: boolean }): string {
   const parts = slug.split("-")
@@ -56,10 +56,10 @@ interface ItemMetaInput {
   kind: string
 }
 
-// Titre cible : "<Nom> — Stats, Perks & Rolls | Fortnite STW | FounderBacon".
+// Titre cible : "<Nom> - Stats, Perks & Rolls | Fortnite STW | FounderBacon".
 // Le nom vient en premier (poids SEO + lisibilite dans l'onglet).
 export function itemTitle(name: string): string {
-  return `${name} — Stats, Perks & Rolls | ${GAME_SUFFIX}`
+  return `${name} - Stats, Perks & Rolls | ${GAME_SUFFIX}`
 }
 
 // Description unique par item : on prefixe les qualificatifs (rarete, categorie)
@@ -69,7 +69,7 @@ export function itemTitle(name: string): string {
 export function itemDescription({ name, description, qualifiers, kind }: ItemMetaInput): string {
   const quals = (qualifiers ?? []).filter(Boolean).map((q) => capitalize(q as string))
   const lead = quals.length > 0 ? `${quals.join(" ")} ${kind}` : capitalize(kind)
-  const head = `${name} — ${lead} in Fortnite: Save the World.`
+  const head = `${name} - ${lead} in Fortnite: Save the World.`
 
   if (!description) {
     return truncate(`${head} Full stats, perk rolls and crafting costs.`)

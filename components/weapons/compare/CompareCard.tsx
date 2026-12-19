@@ -148,7 +148,7 @@ export function CompareCard({
           <span
             className={`font-burbank text-3xl leading-none tabular-nums ${isBest ? "text-uncommon" : "text-foreground"}`}
           >
-            {score ?? "—"}
+            {score ?? "-"}
           </span>
           {isBest ? (
             <span className="bg-uncommon px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-background">
@@ -177,7 +177,7 @@ export function CompareCard({
       {/* Build */}
       <div className="grid grid-cols-4 gap-3 border-b border-border/30 px-4 py-3">
         <Field label={t.fieldTier} value={`T${slot.tier}`} />
-        <Field label={t.fieldMaterial} value={slot.hasSplit ? slot.material : "—"} />
+        <Field label={t.fieldMaterial} value={slot.hasSplit ? slot.material : "-"} />
         <Field label={t.fieldLevel} value={String(slot.level)} />
         <Field label={t.offensiveShort} value={String(slot.offensive)} />
       </div>

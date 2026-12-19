@@ -65,7 +65,7 @@ export function isEmptyLoadout(content: LoadoutContent): boolean {
  *
  * Une colonne sans loadout choisi suit celui qui est actif : elle compte donc
  * pour lui. Une colonne liee a un loadout supprime retombe, elle aussi, sur
- * l'actif — c'est ce que le calcul fait.
+ * l'actif - c'est ce que le calcul fait.
  *
  * @returns index de colonne (0-based) par identifiant de loadout.
  */

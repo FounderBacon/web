@@ -84,7 +84,7 @@ export function Footer({ locale, dict }: FooterProps) {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-start gap-3 border-t border-king-50/10 pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:gap-4">
-          <p>© {year} FounderBacon — Built by a Founder, for the community.</p>
+          <p>© {year} FounderBacon - Built by a Founder, for the community.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href={`/${locale}/privacy`} className="hover:text-primary-foreground transition-colors">
               {dict.footer.privacy}

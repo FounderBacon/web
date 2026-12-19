@@ -40,7 +40,7 @@ const LABEL_MIN_WIDTH = 116
  * En-tete d'une colonne : identite de l'arme et build qui lui est propre.
  *
  * La barre de couleur en haut reprend celle des barres de magnitude du
- * tableau, pour que la colonne reste identifiable une fois le nom tronque —
+ * tableau, pour que la colonne reste identifiable une fois le nom tronque -
  * et c'est la seule cle disponible sur mobile, ou les valeurs passent en
  * lignes empilees sous leur libelle.
  */
@@ -92,7 +92,7 @@ function ColumnHeader({
       )}
 
       {/* Retrait discret : revele au survol sur desktop, toujours present au
-          doigt — un controle qui n'apparait qu'au hover est inatteignable
+          doigt - un controle qui n'apparait qu'au hover est inatteignable
           sur mobile. Decale sous la barre de couleur plutot que dessus. */}
       <button
         type="button"
@@ -184,7 +184,7 @@ function EmptyState({ title, hint }: { title: string; hint: string }) {
  * La modal est une colonne flex a hauteur bornee : titre et en-tete de
  * colonnes en haut, pied en bas, et une seule zone qui defile entre les deux.
  * Auparavant toute la modal defilait et ces trois blocs etaient rattrapes par
- * `sticky` — ce qui emportait aussi le bouton de fermeture, pose en absolute
+ * `sticky` - ce qui emportait aussi le bouton de fermeture, pose en absolute
  * par DialogContent, hors de l'ecran des le premier scroll.
  *
  * Le chassis (titre, en-tete de colonnes, pied) est sur `card`, les stats sur

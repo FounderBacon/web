@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale: raw } = await params
   const locale: Locale = isValidLocale(raw) ? raw : "en"
   return {
-    title: "Survivors — FounderBacon",
+    title: "Survivors - FounderBacon",
     description: "Browse all survivors from Fortnite Save the World with their rarities, tiers and level ranges.",
     alternates: pageAlternates(locale, "/search/survivors"),
   }

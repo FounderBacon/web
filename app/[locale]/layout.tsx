@@ -18,12 +18,12 @@ const SEO: Record<Locale, {
   keywords: string[]
 }> = {
   en: {
-    title: "FounderBacon — Save the World Companion",
-    description: "Companion for Fortnite: Save the World. Weapon stats, damage calculator, hero loadouts, perk planner, shareable builds — and an open REST API for developers.",
-    ogTitle: "FounderBacon — Save the World Companion",
+    title: "FounderBacon - Save the World Companion",
+    description: "Companion for Fortnite: Save the World. Weapon stats, damage calculator, hero loadouts, perk planner, shareable builds - and an open REST API for developers.",
+    ogTitle: "FounderBacon - Save the World Companion",
     ogDescription: "Build calculator, weapon stats, hero loadouts, perk planner and shareable builds for Fortnite: Save the World. Plus an open REST API.",
-    ogImageAlt: "FounderBacon — Save the World companion",
-    twitterTitle: "FounderBacon — Save the World Companion",
+    ogImageAlt: "FounderBacon - Save the World companion",
+    twitterTitle: "FounderBacon - Save the World Companion",
     twitterDescription: "Weapon stats, build calculator, hero loadouts, shareable builds. Plus an open REST API.",
     ogLocale: "en_US",
     keywords: [
@@ -45,12 +45,12 @@ const SEO: Record<Locale, {
     ],
   },
   fr: {
-    title: "FounderBacon — Companion Save the World",
-    description: "Companion pour Fortnite: Save the World. Stats des armes, calculateur de dégâts, loadouts de héros, planner de perks, partage de builds — et une API REST ouverte pour les développeurs.",
-    ogTitle: "FounderBacon — Companion Save the World",
+    title: "FounderBacon - Companion Save the World",
+    description: "Companion pour Fortnite: Save the World. Stats des armes, calculateur de dégâts, loadouts de héros, planner de perks, partage de builds - et une API REST ouverte pour les développeurs.",
+    ogTitle: "FounderBacon - Companion Save the World",
     ogDescription: "Calculateur de build, stats d'armes, loadouts de héros, planner de perks et builds partageables pour Fortnite: Save the World. Avec une API REST ouverte.",
-    ogImageAlt: "FounderBacon — Companion Save the World",
-    twitterTitle: "FounderBacon — Companion Save the World",
+    ogImageAlt: "FounderBacon - Companion Save the World",
+    twitterTitle: "FounderBacon - Companion Save the World",
     twitterDescription: "Stats d'armes, calculateur de build, loadouts de héros, builds partageables. Plus une API REST ouverte.",
     ogLocale: "fr_FR",
     keywords: [

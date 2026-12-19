@@ -3,7 +3,7 @@
 // le contenu autour (calibree sur le pire cas : weapons avec 4 perks remplies).
 
 interface Props {
-  // SVG data URL pre-chargee — null = QR pas encore pret, on ne rend rien
+  // SVG data URL pre-chargee - null = QR pas encore pret, on ne rend rien
   qrSrc: string | null
   title?: string
   subtitle?: string

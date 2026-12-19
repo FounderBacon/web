@@ -157,7 +157,7 @@ export function FanCard({ name, maxRarity, mainIconUrl, subtitle, variants }: Fa
         aria-label={
           isTouchDevice
             ? undefined
-            : `${name} — ${variants.length} ${variants.length > 1 ? "variants" : "variant"} (hover to expand)`
+            : `${name} - ${variants.length} ${variants.length > 1 ? "variants" : "variant"} (hover to expand)`
         }
       >
         {/* Fan desktop : TOUTES les variantes (incluant la max) spread en eventail.
@@ -224,7 +224,7 @@ export function FanCard({ name, maxRarity, mainIconUrl, subtitle, variants }: Fa
             type="button"
             onClick={handleMainClick}
             aria-expanded={modalOpen}
-            aria-label={`${name} — ${variants.length} variants`}
+            aria-label={`${name} - ${variants.length} variants`}
             className={mainCardClasses}
           >
             {mainCardInner}

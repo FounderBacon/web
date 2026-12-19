@@ -19,8 +19,8 @@ import { isBeforeLaunch } from "@/lib/landing";
 export const revalidate = 300;
 
 const TITLE_BY_LOCALE: Record<string, string> = {
-  en: "FounderBacon — Save the World companion",
-  fr: "FounderBacon — Le compagnon Save the World",
+  en: "FounderBacon - Save the World companion",
+  fr: "FounderBacon - Le compagnon Save the World",
 };
 
 const DESC_BY_LOCALE: Record<string, string> = {

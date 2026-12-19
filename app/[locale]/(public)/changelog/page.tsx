@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale: Locale = isValidLocale(raw) ? raw : "en"
   return {
     title: "Changelog",
-    description: "FounderBacon changelog — every update, fix, and new feature.",
+    description: "FounderBacon changelog - every update, fix, and new feature.",
     alternates: pageAlternates(locale, "/changelog"),
   }
 }

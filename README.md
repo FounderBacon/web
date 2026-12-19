@@ -1,6 +1,6 @@
 # FounderBacon Web
 
-The official companion web app for **Fortnite: Save the World** — heroes, weapons, traps, perks, build calculator and persistent loadout. Built on top of the [FounderBacon API](https://api.founderbacon.com).
+The official companion web app for **Fortnite: Save the World** - heroes, weapons, traps, perks, build calculator and persistent loadout. Built on top of the [FounderBacon API](https://api.founderbacon.com).
 
 Live: [founderbacon.com](https://founderbacon.com)
 Staging: [staging.founderbacon.com](https://staging.founderbacon.com)
@@ -8,7 +8,7 @@ API docs: [api.founderbacon.com/docs](https://api.founderbacon.com/docs)
 
 ## Stack
 
-- **Next.js 16** (App Router) — RSC + ISR
+- **Next.js 16** (App Router) - RSC + ISR
 - **TypeScript** strict, named exports
 - **Tailwind CSS v4** with custom rarity palette
 - **Radix UI** for primitives (Dialog, Tooltip, Tabs, etc.) via `radix-ui`
@@ -82,7 +82,7 @@ lib/
 content/
   privacy.{en,fr}.md   # Privacy policy (rendered via react-markdown)
 lang/
-  {en,fr}.json         # i18n strings (fr.json uses ASCII — no diacritics)
+  {en,fr}.json         # i18n strings (fr.json uses ASCII - no diacritics)
 ```
 
 ## Branches & environments
@@ -101,7 +101,7 @@ This front lives next to [founderbacon-api](https://github.com/FounderBacon/foun
 ## Conventions
 
 - **Commits**: conventional commits in English (`feat`, `fix`, `chore`, `refactor`, `docs`, `style`, `test`).
-- **i18n French**: `lang/fr.json` and `content/privacy.fr.md` use **ASCII only** (no diacritics) — project convention.
+- **i18n French**: `lang/fr.json` and `content/privacy.fr.md` use **ASCII only** (no diacritics) - project convention.
 - **Comments**: French allowed inside code, English in commit messages and public-facing strings.
 - **Named exports** by default. `export default` only where a framework requires it (Next.js pages, layouts).
 - **No emojis** in code or commits unless explicitly requested.

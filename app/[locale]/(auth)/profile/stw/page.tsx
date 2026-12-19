@@ -127,7 +127,7 @@ export default function StwProfilePage() {
         <div>
           <h1 className="font-burbank text-4xl uppercase text-foreground md:text-5xl">{profile.account.displayName}</h1>
           {profile.founders.isFounder && (
-            <span className="text-sm font-semibold capitalize text-legendary">Founder — {profile.founders.pack}</span>
+            <span className="text-sm font-semibold capitalize text-legendary">Founder - {profile.founders.pack}</span>
           )}
         </div>
         <button

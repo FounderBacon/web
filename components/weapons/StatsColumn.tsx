@@ -220,7 +220,7 @@ function StatRow({
   const hero = (typeof heroVal === "number" ? heroVal : base) as number
   const current = modifiedVal as number
   // Le max doit toujours laisser de la marge au-dessus du current pour que les bonus restent visibles.
-  // STAT_MAX est une reference theorique — on l'ignore si la valeur reelle la depasse.
+  // STAT_MAX est une reference theorique - on l'ignore si la valeur reelle la depasse.
   const max = Math.max(STAT_MAX[statKey] ?? 0, current * 1.15, base * 1.15, 1)
 
   const heroDelta = hero - base

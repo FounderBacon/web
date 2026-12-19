@@ -52,7 +52,7 @@ describe("buildVerdict", () => {
   })
 })
 
-describe("buildVerdict — unscored groups", () => {
+describe("buildVerdict - unscored groups", () => {
   it("shows hero-bonus rows without counting them toward the verdict", () => {
     const groups: CompareGroupResult[] = [
       { label: "Damage", rows: [row("damage", [10, 5])] },

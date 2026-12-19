@@ -61,7 +61,7 @@ function scopeMeta(scope: string) {
 }
 
 // Galerie d'illustrations : 1 image = pleine largeur, 2+ = grille.
-// Balise <img> native (page server component) avec lazy loading — les
+// Balise <img> native (page server component) avec lazy loading - les
 // captures ne sont jamais au-dessus de la ligne de flottaison.
 function ChangelogImages({ images, className = "" }: { images: ChangelogImage[]; className?: string }) {
   if (images.length === 0) return null
@@ -106,12 +106,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   try {
     const entry = await fetchChangelogBySlug(slug)
     return {
-      title: `v${entry.version} — ${entry.title}`,
+      title: `v${entry.version} - ${entry.title}`,
       description: entry.summary,
       alternates,
     }
   } catch {
-    return { title: `Changelog — ${slug}`, alternates }
+    return { title: `Changelog - ${slug}`, alternates }
   }
 }
 
@@ -160,7 +160,7 @@ export default async function ChangelogVersionPage({ params }: PageProps) {
       <JsonLd
         data={[
           articleSchema({
-            title: `v${entry.version} — ${entry.title}`,
+            title: `v${entry.version} - ${entry.title}`,
             description: entry.summary,
             url: entryUrl,
             datePublished: entry.releaseDate,

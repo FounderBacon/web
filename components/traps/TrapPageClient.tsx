@@ -167,7 +167,7 @@ export function TrapPageClient({ fallback }: { fallback?: React.ReactNode }) {
         setBaseStats(baseRes.stats);
         setModifiedStats(modifiedRes ? modifiedRes.stats : baseRes.stats);
 
-        // Track calculated debounced (1.5s) — evite de spammer a chaque tweak
+        // Track calculated debounced (1.5s) - evite de spammer a chaque tweak
         if (trackCalcRef.current) clearTimeout(trackCalcRef.current);
         trackCalcRef.current = setTimeout(() => {
           track({
@@ -222,7 +222,7 @@ export function TrapPageClient({ fallback }: { fallback?: React.ReactNode }) {
     return url.toString();
   }, [writeUrlParams]);
 
-  // Path absolu (avec query) pour l'API QR — synchro avec les memes params que share
+  // Path absolu (avec query) pour l'API QR - synchro avec les memes params que share
   const buildSharePath = useCallback(() => {
     if (typeof window === "undefined") return "";
     const url = new URL(window.location.href);

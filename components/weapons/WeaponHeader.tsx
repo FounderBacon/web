@@ -103,7 +103,7 @@ export function WeaponHeader({
               builds differents, donc "deja dans le comparateur" ne suffit pas :
               tant que le build affiche differe de ceux deja compares, le bouton
               reste une action. Et un bouton desactive doit dire pourquoi sur le
-              bouton lui-meme — un `title` ne s'affiche pas au toucher, ce qui
+              bouton lui-meme - un `title` ne s'affiche pas au toucher, ce qui
               rendait le plafond de colonnes totalement muet sur mobile. */}
           <Button
             size="xs"

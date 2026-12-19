@@ -18,7 +18,7 @@ interface CompareStatsTableProps {
   // rattache une valeur a son arme une fois l'en-tete hors du champ de vision,
   // et la seule cle disponible sous md ou les libelles de colonne ne tiennent pas.
   colors?: string[]
-  // Faux quand le tableau est deja le contenu d'un cadre — la modal — ou un
+  // Faux quand le tableau est deja le contenu d'un cadre - la modal - ou un
   // encadrement de plus ferait une boite dans une boite.
   bordered?: boolean
   // Masque les lignes ou toutes les colonnes ont la meme valeur.
@@ -88,7 +88,7 @@ function ValueCell({
   const t = useCompareT()
   const value = row.values[index]
   // Egalite en tete : toutes les colonnes qui portent la meilleure valeur sont
-  // marquees, pas seulement la premiere trouvee — sinon deux armes a 75% de
+  // marquees, pas seulement la premiere trouvee - sinon deux armes a 75% de
   // multiplicateur critique s'affichent comme si l'une battait l'autre.
   const best = row.bestIndex === null ? null : row.values[row.bestIndex]
   // Pas d'etoile quand toutes les colonnes sont a egalite : rien n'est "meilleur".
@@ -113,7 +113,7 @@ function ValueCell({
             isBest ? "font-semibold text-foreground" : "text-foreground/60"
           }`}
         >
-          {value === null ? "—" : `${formatStat(value)}${row.suffix}`}
+          {value === null ? "-" : `${formatStat(value)}${row.suffix}`}
         </span>
         {isBest ? (
           <span className="flex shrink-0 items-center gap-1 text-[9px] font-medium text-uncommon-dark md:text-[10px] dark:text-uncommon">
@@ -182,7 +182,7 @@ function VerdictRow({
         }`}
       >
               <span className="text-lg font-bold leading-none tabular-nums text-foreground md:text-2xl">
-                {column.score ?? "—"}
+                {column.score ?? "-"}
               </span>
             </div>
 
@@ -207,7 +207,7 @@ function VerdictRow({
                   {/* A quatre colonnes, la liste des categories ne tient pas
                       dans une colonne de telephone : elle revient des sm. */}
                   <span className={tight ? "hidden sm:inline" : ""}>
-                    {" — "}
+                    {" - "}
                     {column.leads.join(", ")}
                   </span>
                 </>
@@ -306,7 +306,7 @@ export function CompareStatsTable({ columns, names, colors, bordered = true, onl
 
       {/* La cle suit la liste des groupes : "Hero bonus" apparait quand une colonne
           recoit un loadout, et un accordeon non controle n'ouvre que les groupes
-          connus a son montage — le nouveau groupe restait replie. */}
+          connus a son montage - le nouveau groupe restait replie. */}
       <Accordion key={groups.map((g) => g.label).join("|")} type="multiple" defaultValue={groups.map((g) => g.label)}>
         {groups.map((group) => (
           <AccordionItem key={group.label} value={group.label} className="border-b border-border/50 last:border-b-0">

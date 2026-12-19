@@ -40,7 +40,7 @@ function Row({ row, labels, colors }: { row: StatDelta; labels: string[]; colors
   const t = useCompareT()
   const desc = COMPARE_STAT_DESC[row.key] ?? STAT_DESC[row.key]
   const gap = rowGap(row)
-  const gapText = gap ? `${Math.round(gap.gapPercent)}%` : "—"
+  const gapText = gap ? `${Math.round(gap.gapPercent)}%` : "-"
 
   return (
     <div className={`border-b border-border/30 px-3 py-2 transition-colors last:border-b-0 hover:bg-muted/20 md:items-stretch md:px-4 ${LED_ROW}`}>
@@ -83,7 +83,7 @@ function Row({ row, labels, colors }: { row: StatDelta; labels: string[]; colors
                   winner ? "font-semibold text-uncommon-dark dark:text-uncommon" : "text-foreground/80"
                 }`}
               >
-                {value === null ? "—" : `${formatStat(value)}${row.suffix}`}
+                {value === null ? "-" : `${formatStat(value)}${row.suffix}`}
               </span>
               {winner && <span className="sr-only"> ({t.colBest})</span>}
             </div>
@@ -98,7 +98,7 @@ function Row({ row, labels, colors }: { row: StatDelta; labels: string[]; colors
               <span className="truncate">{labels[gap.bestIndex]}</span>
             </>
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <span className="text-muted-foreground">-</span>
           )}
         </div>
         <div
