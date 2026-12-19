@@ -43,7 +43,7 @@ async function buildSamples(locale: string): Promise<Sample[]> {
   }
   for (const h of heroesByRarity.length ? heroesByRarity : heroList.slice(0, 3)) {
     samples.push({
-      label: `Hero (${h.rarity}) — ${h.name}`,
+      label: `Hero (${h.rarity}) - ${h.name}`,
       pagePath: `/${locale}/heroes/${h.slug}`,
       ogPath: `/${locale}/heroes/${h.slug}/opengraph-image`,
     })
@@ -52,7 +52,7 @@ async function buildSamples(locale: string): Promise<Sample[]> {
   const r = ranged?.data?.[0]
   if (r) {
     samples.push({
-      label: `Ranged weapon — ${r.name}`,
+      label: `Ranged weapon - ${r.name}`,
       pagePath: `/${locale}/weapons/ranged/${r.slug}`,
       ogPath: `/${locale}/weapons/ranged/${r.slug}/opengraph-image`,
     })
@@ -61,7 +61,7 @@ async function buildSamples(locale: string): Promise<Sample[]> {
   const m = melee?.data?.[0]
   if (m) {
     samples.push({
-      label: `Melee weapon — ${m.name}`,
+      label: `Melee weapon - ${m.name}`,
       pagePath: `/${locale}/weapons/melee/${m.slug}`,
       ogPath: `/${locale}/weapons/melee/${m.slug}/opengraph-image`,
     })
@@ -70,7 +70,7 @@ async function buildSamples(locale: string): Promise<Sample[]> {
   const t = traps?.data?.[0]
   if (t) {
     samples.push({
-      label: `Trap — ${t.name}`,
+      label: `Trap - ${t.name}`,
       pagePath: `/${locale}/traps/${t.slug}`,
       ogPath: `/${locale}/traps/${t.slug}/opengraph-image`,
     })
@@ -79,7 +79,7 @@ async function buildSamples(locale: string): Promise<Sample[]> {
   const s = survivors?.data?.[0]
   if (s) {
     samples.push({
-      label: `Survivor — ${s.name}`,
+      label: `Survivor - ${s.name}`,
       pagePath: `/${locale}/survivors/${s.slug}`,
       ogPath: `/${locale}/survivors/${s.slug}/opengraph-image`,
     })
@@ -88,7 +88,7 @@ async function buildSamples(locale: string): Promise<Sample[]> {
   const l = leads?.data?.[0]
   if (l) {
     samples.push({
-      label: `Survivor lead — ${l.name}`,
+      label: `Survivor lead - ${l.name}`,
       pagePath: `/${locale}/survivor-leads/${l.slug}`,
       ogPath: `/${locale}/survivor-leads/${l.slug}/opengraph-image`,
     })
@@ -98,7 +98,7 @@ async function buildSamples(locale: string): Promise<Sample[]> {
   if (c) {
     const slug = c.slug ?? c.releaseDate.split("T")[0]
     samples.push({
-      label: `Changelog — v${c.version}`,
+      label: `Changelog - v${c.version}`,
       pagePath: `/${locale}/changelog/${slug}`,
       ogPath: `/${locale}/changelog/${slug}/opengraph-image`,
     })

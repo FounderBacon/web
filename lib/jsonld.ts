@@ -14,7 +14,7 @@ export function websiteSchema(locale: Locale) {
     name: "FounderBacon",
     alternateName: "FBCN",
     url: `${DOMAIN}/${locale}`,
-    description: "Companion for Fortnite: Save the World. Weapon stats, damage calculator, hero loadouts, perk planner, shareable builds — and an open REST API.",
+    description: "Companion for Fortnite: Save the World. Weapon stats, damage calculator, hero loadouts, perk planner, shareable builds - and an open REST API.",
     potentialAction: {
       "@type": "SearchAction",
       target: {

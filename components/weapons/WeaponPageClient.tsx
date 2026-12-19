@@ -72,7 +72,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
 
   // Stats calculees par le back :
   // - baseStats : vraie base de l'arme (sans heros, sans perks)
-  // - heroStats : avec heros (sans perks) — = baseStats si pas de loadout
+  // - heroStats : avec heros (sans perks) - = baseStats si pas de loadout
   // - modifiedStats : avec heros + perks (final affiche)
   const [baseStats, setBaseStats] = useState<CalculatedStats | null>(null);
   const [heroStats, setHeroStats] = useState<CalculatedStats | null>(null);
@@ -290,7 +290,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
         setModifiedStats(withPerks);
         setHeroNotes((perksRes ?? heroRes)?.heroBonuses?.notes ?? []);
 
-        // Track calculated debounced (1.5s) — evite de spammer a chaque tweak
+        // Track calculated debounced (1.5s) - evite de spammer a chaque tweak
         if (trackCalcRef.current) clearTimeout(trackCalcRef.current);
         trackCalcRef.current = setTimeout(() => {
           track({
@@ -302,7 +302,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
       })
       .catch((err) => {
         if (controller.signal.aborted) return;
-        // Fallback silencieux — les stats resteront null
+        // Fallback silencieux - les stats resteront null
         if (process.env.NODE_ENV === "development") {
           console.error("[calculate] error:", err);
         }
@@ -358,7 +358,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
     return url.toString();
   }, [writeUrlParams]);
 
-  // Path absolu (avec query) pour l'API QR — synchro avec les memes params que share
+  // Path absolu (avec query) pour l'API QR - synchro avec les memes params que share
   const buildSharePath = useCallback(() => {
     if (typeof window === "undefined") return "";
     const url = new URL(window.location.href);
@@ -389,7 +389,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
   // "deja dans le comparateur" de "la meme arme, mais avec un autre build".
   const maxPerkSlot = Math.max(-1, ...Object.keys(selectedPerks).map(Number));
   // Encodage positionnel des perks : l'index = le numero de slot, les vides
-  // restent vides — meme convention que la lecture d'URL du comparateur.
+  // restent vides - meme convention que la lecture d'URL du comparateur.
   // Sans slots vides en queue : un perk retire laisse une entree null.
   const comparePerkIds = normalizePerkIds(
     maxPerkSlot >= 0 ? Array.from({ length: maxPerkSlot + 1 }, (_, s) => selectedPerks[s]?.perkId ?? "") : [],
@@ -437,7 +437,7 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
   // En edition d'une colonne, chaque reglage du build est reporte tel quel dans
   // le comparateur : pas de bouton a presser, la colonne suit la fiche. On
   // attend l'arme chargee, car les perks de l'URL ne sont resolus qu'a ce
-  // moment-la — ecrire avant effacerait les perks de l'entree. La cible suit
+  // moment-la - ecrire avant effacerait les perks de l'entree. La cible suit
   // chaque ecriture, pour retrouver la colonne au reglage suivant.
   const compareInitKey = JSON.stringify(compareInit);
   useEffect(() => {

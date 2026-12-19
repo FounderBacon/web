@@ -4,7 +4,7 @@ import { normalizedPositions, type CompareGroupResult } from "./stats"
  * Verdict du comparateur : qui domine, et sur quoi.
  *
  * Le tableau dit qui gagne chaque ligne, mais l'oeil ne peut pas agreger une
- * quarantaine de lignes — d'ou ce resume.
+ * quarantaine de lignes - d'ou ce resume.
  *
  * L'agregation se fait par categorie, jamais en comptant les lignes gagnees :
  * "DPS", "Crit DPS", "Avg DPS" et "HS DPS" varient ensemble, et un decompte

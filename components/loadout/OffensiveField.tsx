@@ -16,7 +16,7 @@ interface OffensiveFieldProps {
  * selecteurs de tier.
  *
  * Il dit d'ou vient la valeur : "Profil" tant qu'elle suit le loadout du
- * profil, "Local" des qu'on la modifie ici — avec de quoi revenir au profil.
+ * profil, "Local" des qu'on la modifie ici - avec de quoi revenir au profil.
  */
 export function OffensiveField({ value, isLocal, onChange, onReset }: OffensiveFieldProps) {
   const t = useCompareT()

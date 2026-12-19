@@ -43,8 +43,8 @@ const ELEMENT_DOT: Record<string, string> = {
  *
  * Meme langage que le heros mobile : panneau carre, elements en
  * pastilles, compte a rebours en blocs. L'ancien cadre penche (DecoFrame)
- * empilait cinq lignes de meme poids, ou le compte a rebours — l'information
- * qui change — se perdait parmi les libelles fixes.
+ * empilait cinq lignes de meme poids, ou le compte a rebours - l'information
+ * qui change - se perdait parmi les libelles fixes.
  */
 export function VentureDetails({ venture, title = "Venture info", countdownLabels, updates }: VentureDetailsProps) {
   const season = venture.venturesSeason;

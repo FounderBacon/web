@@ -114,7 +114,7 @@ export function useCompareSlot(
   // d'abord l'URL, et ne retombe sur le store persiste que dans un effet de
   // layout (le localStorage est invisible au serveur). Se contenter de la
   // valeur du montage faisait repartir toute comparaison restauree depuis le
-  // store sur le build par defaut — tier 1, niveau 1, aucun perk — ce qui
+  // store sur le build par defaut - tier 1, niveau 1, aucun perk - ce qui
   // vidait de son sens le fait de comparer deux builds d'une meme arme.
   //
   // La comparaison porte sur l'identite de l'objet, pas sur son contenu :

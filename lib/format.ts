@@ -33,10 +33,10 @@ export function formatDecimal(n: number | undefined | null, digits = 2): string 
 }
 
 /**
- * Formate une stat (variante de formatNumber retournant "—" plutot que "0" pour valeur invalide).
+ * Formate une stat (variante de formatNumber retournant "-" plutot que "0" pour valeur invalide).
  */
 export function formatStat(n: number | undefined | null): string {
-  if (typeof n !== "number" || Number.isNaN(n)) return "—"
+  if (typeof n !== "number" || Number.isNaN(n)) return "-"
   const decimals = n % 1 === 0 ? 0 : 2
   return n.toLocaleString(LOCALE, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
 }

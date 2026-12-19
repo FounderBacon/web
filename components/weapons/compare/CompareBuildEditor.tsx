@@ -36,8 +36,8 @@ const SHORT_TIER: Record<string, string> = {
  *
  * Il reutilise ce que la fiche d'arme fait deja : perks groupes par stat
  * (`groupPerks`) et slider segmente du tier (`PerkTierSlider`). Seule la
- * disposition change — une liste de slots a gauche, le choix du slot actif a
- * droite — pour que six perks se reglent sans defiler.
+ * disposition change - une liste de slots a gauche, le choix du slot actif a
+ * droite - pour que six perks se reglent sans defiler.
  */
 export function CompareBuildEditor({ slot, column, color, initialSlot, onClose }: CompareBuildEditorProps) {
   const t = useCompareT()

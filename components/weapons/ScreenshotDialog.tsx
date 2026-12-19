@@ -63,7 +63,7 @@ export function ScreenshotDialog({
   const [loadoutIcons, setLoadoutIcons] = useState<Record<string, string>>({})
   // QR code SVG en data URL (pour eviter CORS dans domToJpeg)
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
-  // Fallback unknown.png en base64 — utilise si une icone fail (CDN down, asset manquant)
+  // Fallback unknown.png en base64 - utilise si une icone fail (CDN down, asset manquant)
   const [unknownIconBase64, setUnknownIconBase64] = useState<string | null>(null)
 
   // Pre-charge le fallback unknown au mount de la dialog

@@ -4,8 +4,8 @@ interface Pattern1Props {
   fill?: string
   className?: string
   style?: CSSProperties
-  // cover = slice (remplit, peut cropper) — idéal landscape
-  // contain = meet (fit entier, peut laisser du vide) — idéal portrait
+  // cover = slice (remplit, peut cropper) - idéal landscape
+  // contain = meet (fit entier, peut laisser du vide) - idéal portrait
   fit?: "cover" | "contain"
 }
 
@@ -29,7 +29,7 @@ const DESKTOP_PATHS: PathDef[] = [
   { d: "M1471.83 1080H1534.38L1386.96 999.82L1471.83 1080Z", group: "spike", push: { x: 120, y: 85 } },
 ]
 
-// Pattern mobile (portrait, viewBox 344×882) — paths distincts du desktop
+// Pattern mobile (portrait, viewBox 344×882) - paths distincts du desktop
 const MOBILE_PATHS: PathDef[] = [
   // Cadre central avec ses 3 sous-shapes (corps principal + 2 pièces sur le bord gauche)
   {

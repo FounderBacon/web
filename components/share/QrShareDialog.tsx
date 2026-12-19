@@ -13,7 +13,7 @@ type PreviewMode = "branded" | "raw"
 interface QrShareDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  // Chemin (avec query params eventuels) — sera concatene a WEB_PUBLIC_URL cote back
+  // Chemin (avec query params eventuels) - sera concatene a WEB_PUBLIC_URL cote back
   path: string
   // URL complete affichee + copiee dans le clipboard (https://...)
   fullUrl: string
@@ -32,7 +32,7 @@ export function QrShareDialog({
   const [copied, setCopied] = useState(false)
   const [copiedImage, setCopiedImage] = useState(false)
   const [mode, setMode] = useState<PreviewMode>("raw")
-  // Object URL du PNG raw — sert pour la preview "raw" + le QR du template branded
+  // Object URL du PNG raw - sert pour la preview "raw" + le QR du template branded
   const [rawPngUrl, setRawPngUrl] = useState<string | null>(null)
   const [downloading, setDownloading] = useState(false)
   const [copyingImage, setCopyingImage] = useState(false)

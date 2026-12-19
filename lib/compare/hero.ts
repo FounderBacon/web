@@ -8,7 +8,7 @@ import type { CalculatedStats } from "@/lib/types/calculate"
  *
  * Par defaut une colonne suit le loadout courant de l'utilisateur (`hero`
  * absent). Fixer un loadout par colonne permet de comparer la meme arme sous
- * deux builds de heros — ou deux armes chacune avec le sien.
+ * deux builds de heros - ou deux armes chacune avec le sien.
  *
  * Seuls les identifiants de perks sont gardes : c'est ce que l'API consomme, et
  * ce qui reste lisible dans une URL partagee. Les presets ne vivent que dans le

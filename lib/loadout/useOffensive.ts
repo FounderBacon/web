@@ -26,7 +26,7 @@ function parseOffensive(raw: string | null | undefined): number | undefined {
  * Avant, la fiche d'arme ne recopiait l'offensive du profil qu'une fois, au
  * chargement, et seulement si l'URL n'en portait pas ; la fiche de piege ne
  * la lisait jamais. Ici la valeur suit le profil en continu tant qu'aucune
- * valeur locale n'a ete posee — et `?o=` dans l'URL en pose une.
+ * valeur locale n'a ete posee - et `?o=` dans l'URL en pose une.
  */
 export function useOffensive(urlValue: string | null | undefined): OffensiveState {
   const profile = useLoadout((s) => s.offensive)

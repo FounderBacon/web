@@ -127,7 +127,7 @@ export async function TrendingWeekly({ locale, ctaLabel, ctaHref, variant = "des
   }
 
   // Garder uniquement les items rattaches a une fiche reelle (avec name/slug)
-  // Survivors temporairement masques (soft-delete) — exclus du trending
+  // Survivors temporairement masques (soft-delete) - exclus du trending
   const top = items
     .filter((i) => i.name && i.slug)
     .filter((i) => i.entityType !== "survivor" && i.entityType !== "survivor-lead")
@@ -136,7 +136,7 @@ export async function TrendingWeekly({ locale, ctaLabel, ctaHref, variant = "des
   if (failed || top.length === 0) {
     const empty = (
       <p className="border border-king-700/50 bg-king-800/40 px-4 py-6 text-center text-sm text-muted-foreground backdrop-blur-sm">
-        {failed ? "Trending data unavailable for now." : "No trending items yet — be the first to view some weapons!"}
+        {failed ? "Trending data unavailable for now." : "No trending items yet - be the first to view some weapons!"}
       </p>
     );
     if (variant === "mobile") {

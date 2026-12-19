@@ -130,7 +130,7 @@ export function LoadoutEffect() {
                   }`}
                 >
                   {isBest && <Star className="size-3 fill-current" aria-hidden />}
-                  {loading && !stats ? "…" : isEmptyLoadout(loadout) ? "—" : `+${formatStat(gain)}`}
+                  {loading && !stats ? "…" : isEmptyLoadout(loadout) ? "-" : `+${formatStat(gain)}`}
                   {percent !== undefined && gain > 0 && (
                     <span className="hidden text-[11px] text-muted-foreground sm:inline">({formatStat(percent)}%)</span>
                   )}

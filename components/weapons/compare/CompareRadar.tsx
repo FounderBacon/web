@@ -128,7 +128,7 @@ export function CompareRadar({ columns, names, colors }: CompareRadarProps) {
                 return (
                   // overflow-hidden + min-w-0 : avec table-fixed la cellule a
                   // une largeur imposee, mais un inline-flex ne se laisse pas
-                  // reduire en dessous de son contenu — les noms se
+                  // reduire en dessous de son contenu - les noms se
                   // chevauchaient dans la colonne etroite du mode xl.
                   <th key={si} className="overflow-hidden pb-1.5 pl-2 text-right font-medium">
                     <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">

@@ -59,7 +59,7 @@ interface LoadoutState {
   teamPerks: LoadoutTeamPerk[]
   loadouts: NamedLoadout[]
   activeId: string
-  // Offensive du compte (F.O.R.T.) — applique en defaut sur les pages d'arme
+  // Offensive du compte (F.O.R.T.) - applique en defaut sur les pages d'arme
   offensive: number
 }
 

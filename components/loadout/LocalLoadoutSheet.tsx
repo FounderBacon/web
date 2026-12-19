@@ -49,7 +49,7 @@ export function LocalLoadoutSheet({ open, onOpenChange, hero, onApply, title, hi
   // A chaque ouverture, l'editeur repart de la colonne et non des modifications
   // abandonnees a la fermeture precedente. Source des heros : le loadout deja
   // porte par la colonne ; sinon une copie du profil. La copie se fait a
-  // l'ouverture seulement — modifier ensuite le profil ailleurs ne doit pas
+  // l'ouverture seulement - modifier ensuite le profil ailleurs ne doit pas
   // faire bouger un editeur ouvert. Un loadout recu par lien ne porte que des
   // identifiants de perks : on ne sait pas quels heros les ont produits, il
   // repart donc aussi du profil.

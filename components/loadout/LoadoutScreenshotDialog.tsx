@@ -20,7 +20,7 @@ interface Props {
   support: (LoadoutHeroSlot | null)[]
   teamPerks: LoadoutTeamPerk[]
   offensive: number
-  // Path (avec query params) pour le QR — sera concatene cote back avec WEB_PUBLIC_URL
+  // Path (avec query params) pour le QR - sera concatene cote back avec WEB_PUBLIC_URL
   sharePath: string
 }
 
