@@ -266,21 +266,9 @@ export function TrapPageClient({ fallback }: { fallback?: React.ReactNode }) {
   const { buildSlots, weaponSlot } = splitPerkSlots(trap.perkSlots);
   const weaponPerk = weaponSlot ? (selectedPerks[weaponSlot.slot] ?? weaponSlot.availablePerks[0] ?? null) : null;
 
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Search", item: `https://founderbacon.com/${params.locale}/search` },
-      { "@type": "ListItem", position: 2, name: "Traps", item: `https://founderbacon.com/${params.locale}/search/traps` },
-      { "@type": "ListItem", position: 3, name: trap.placement, item: `https://founderbacon.com/${params.locale}/search/traps?placement=${trap.placement}` },
-      { "@type": "ListItem", position: 4, name: trap.name },
-    ],
-  };
-
   return (
     <TooltipProvider delayDuration={200}>
       <SectionContainer className="min-h-screen">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
         <TrapHeader
           trap={trap}

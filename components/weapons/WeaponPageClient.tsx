@@ -478,22 +478,9 @@ export function WeaponPageClient({ fallback }: { fallback?: React.ReactNode }) {
   const { buildSlots, weaponSlot } = splitPerkSlots(weapon.perkSlots);
   const weaponPerk = weaponSlot ? (selectedPerks[weaponSlot.slot] ?? weaponSlot.availablePerks[0] ?? null) : null;
 
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Search", item: `https://founderbacon.com/${params.locale}/search` },
-      { "@type": "ListItem", position: 2, name: "Weapons", item: `https://founderbacon.com/${params.locale}/search/weapons` },
-      { "@type": "ListItem", position: 3, name: params.type, item: `https://founderbacon.com/${params.locale}/search/weapons?type=${params.type}` },
-      { "@type": "ListItem", position: 4, name: weapon.category },
-      { "@type": "ListItem", position: 5, name: weapon.name },
-    ],
-  };
-
   return (
     <TooltipProvider delayDuration={200}>
       <SectionContainer className="min-h-screen">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
         <WeaponHeader
           weapon={weapon}

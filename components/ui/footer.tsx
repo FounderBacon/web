@@ -55,8 +55,6 @@ export function Footer({ locale, dict }: FooterProps) {
               {dict.footer.apiDocs}
             </a>
             <Link href={`/${locale}/changelog`} className={linkClass}>{dict.footer.changelog}</Link>
-            <Link href={`/${locale}/roadmap`} className={linkClass}>{dict.footer.roadmap}</Link>
-            <Link href={`/${locale}`} className={linkClass}>{dict.footer.status}</Link>
           </div>
 
           {/* Community */}

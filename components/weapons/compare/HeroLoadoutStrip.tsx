@@ -11,6 +11,12 @@ import { useLoadout, type LoadoutHeroSlot, type LoadoutTeamPerk } from "@/lib/lo
 interface HeroLoadoutStripProps {
   // Loadout propre a la colonne ; absent, c'est celui du profil qui s'applique.
   hero: HeroBuild | undefined
+  // Alignement de la rangee : centree dans les colonnes etroites de la modale,
+  // a gauche sur une carte ou elle suit les autres blocs.
+  align?: "center" | "start"
+  // Heros a montrer tels quels, a la place de ceux du loadout de la colonne ou
+  // du profil : un loadout de la liste de l'utilisateur.
+  source?: { commander: LoadoutHeroSlot | null; support: (LoadoutHeroSlot | null)[]; teamPerks: LoadoutTeamPerk[] }
 }
 
 /**
@@ -23,28 +29,30 @@ interface HeroLoadoutStripProps {
  * La rangee tient dans une colonne de ~110px (trois colonnes sur telephone) :
  * portraits de 20px qui passent a la ligne plutot que de deborder.
  */
-export function HeroLoadoutStrip({ hero }: HeroLoadoutStripProps) {
+export function HeroLoadoutStrip({ hero, align = "center", source }: HeroLoadoutStripProps) {
   const t = useCompareT()
   const profileCommander = useLoadout((s) => s.commander)
   const profileSupport = useLoadout((s) => s.support)
   const profileTeamPerks = useLoadout((s) => s.teamPerks)
 
   // Loadout recu par lien : seuls les identifiants de perks ont voyage.
-  if (hero && !hero.slots) {
+  if (!source && hero && !hero.slots) {
     const count = (hero.commanderPerkId ? 1 : 0) + hero.supportPerkIds.length
     return <p className="text-[10px] leading-tight text-muted-foreground/80">{fmt(t.heroPerksOnly, { count })}</p>
   }
 
-  const commander = hero ? (hero.slots?.commander ?? null) : profileCommander
-  const support = (hero ? (hero.slots?.support ?? []) : profileSupport).filter((s): s is LoadoutHeroSlot => s !== null)
-  const teamPerks = hero ? (hero.slots?.teamPerks ?? []) : profileTeamPerks
+  const commander = source ? source.commander : hero ? (hero.slots?.commander ?? null) : profileCommander
+  const support = (source ? source.support : hero ? (hero.slots?.support ?? []) : profileSupport).filter(
+    (s): s is LoadoutHeroSlot => s !== null,
+  )
+  const teamPerks = source ? source.teamPerks : hero ? (hero.slots?.teamPerks ?? []) : profileTeamPerks
 
   if (!commander && support.length === 0 && teamPerks.length === 0) {
     return <p className="text-[10px] leading-tight text-muted-foreground/70">{t.noHeroes}</p>
   }
 
   return (
-    <ul className="flex flex-wrap items-center justify-center gap-0.5" aria-label={t.heroBonusTitle}>
+    <ul className={`flex flex-wrap items-center gap-0.5 ${align === "start" ? "justify-start" : "justify-center"}`} aria-label={t.heroBonusTitle}>
       {commander && <HeroAvatar slot={commander} role={t.heroCommander} large />}
       {support.map((slot, i) => (
         <HeroAvatar key={`${slot.heroSlug}-${i}`} slot={slot} role={t.heroSupportN} />

@@ -38,7 +38,9 @@ export function proxy(request: NextRequest) {
 
   if (!hasLocale(pathname)) {
     request.nextUrl.pathname = `/${DEFAULT_LOCALE}${pathname}`
-    return NextResponse.redirect(request.nextUrl)
+    // Permanente : "/" et les chemins sans langue n'ont qu'une destination, et un
+    // 307 (temporaire) laisse Google garder l'ancienne adresse a l'index.
+    return NextResponse.redirect(request.nextUrl, 308)
   }
 
   const authEnabled = process.env.NEXT_PUBLIC_ENABLE_AUTH === "true"
