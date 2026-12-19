@@ -6,7 +6,8 @@ import type { WeaponDetail, Perk, TierEntry } from "@/lib/types/weapon"
 import { isTierSplit } from "@/lib/types/weapon"
 import type { CalculatedStats } from "@/lib/types/calculate"
 import type { LoadoutApiPayload } from "@/lib/loadout/selectors"
-import { effectiveHeroPayload, normalizeHero, withHeroGain, type HeroBuild } from "./hero"
+import { effectiveHeroPayload, heroFromSlots, heroToPayload, normalizeHero, withHeroGain, type HeroBuild } from "./hero"
+import { useLoadout, type NamedLoadout } from "@/lib/loadout/store"
 
 export type WeaponType = "ranged" | "melee"
 
@@ -37,6 +38,10 @@ export interface CompareSlotInit {
   perkIds?: string[]
   // Loadout de heros propre a la colonne. Absent : elle suit celui de l'utilisateur.
   hero?: HeroBuild
+  // Loadout de la liste de l'utilisateur auquel la colonne est liee. Local a son
+  // navigateur : un lien partage porte le loadout lui-meme (`hero`), pas cet
+  // identifiant, qui n'y signifierait rien.
+  loadoutId?: string
 }
 
 export interface CompareSlotState {
@@ -51,7 +56,13 @@ export interface CompareSlotState {
   // Valeur locale brute, absente quand la colonne suit le profil.
   offensiveOverride: number | undefined
   selectedPerks: Record<number, Perk | null>
+  // Loadout effectivement applique : celui de la colonne (lie ou propre), absent
+  // quand elle suit le loadout actif.
   hero: HeroBuild | undefined
+  // Loadout de la liste dont la colonne affiche les heros : le sien, ou l'actif
+  // quand elle le suit. Null pour un loadout recu par lien, absent de la liste.
+  loadout: NamedLoadout | null
+  loadoutId: string | undefined
   stats: CalculatedStats | null
   statsLoading: boolean
   hasSplit: boolean
@@ -60,6 +71,7 @@ export interface CompareSlotState {
   setLevel: (level: number) => void
   setOffensive: (offensive: number | undefined) => void
   setHero: (hero: HeroBuild | undefined) => void
+  setLoadoutId: (id: string | undefined) => void
   selectPerk: (slot: number, perk: Perk | null) => void
   resetPerks: () => void
 }
@@ -89,7 +101,10 @@ export function useCompareSlot(
   const [offensiveOverride, setOffensive] = useState<number | undefined>(init?.offensive)
   const offensive = offensiveOverride ?? profileOffensive
   const [selectedPerks, setSelectedPerks] = useState<Record<number, Perk | null>>({})
-  const [hero, setHero] = useState<HeroBuild | undefined>(normalizeHero(init?.hero))
+  const [storedHero, setHero] = useState<HeroBuild | undefined>(normalizeHero(init?.hero))
+  const [loadoutId, setLoadoutId] = useState<string | undefined>(init?.loadoutId)
+  const loadouts = useLoadout((s) => s.loadouts)
+  const activeId = useLoadout((s) => s.activeId)
   const [stats, setStats] = useState<CalculatedStats | null>(null)
   const [statsLoading, setStatsLoading] = useState(false)
 
@@ -153,6 +168,7 @@ export function useCompareSlot(
 
         if (fresh) {
           setHero(normalizeHero(pending.hero))
+          setLoadoutId(pending.loadoutId)
           if (pending.tier && data.tiers[pending.tier]) setTier(pending.tier)
           if (pending.material) setMaterial(pending.material)
           setOffensive(pending.offensive)
@@ -218,7 +234,16 @@ export function useCompareSlot(
   }, [weapon, tier, material])
 
   // Appel /calculate a chaque changement de configuration.
-  const effectiveHero = effectiveHeroPayload(hero, heroPayload)
+  // Un loadout de la liste est lu en direct : le modifier met a jour toutes les
+  // colonnes qui l'utilisent. Un loadout lie mais vide veut dire "aucun heros",
+  // pas "suit le loadout actif" : il ne retombe donc pas sur `heroPayload`.
+  const linked = loadoutId ? (loadouts.find((l) => l.id === loadoutId) ?? null) : null
+  const linkedHero = linked ? heroFromSlots(linked.name, linked) : undefined
+  const hero = linked ? linkedHero : storedHero
+  const effectiveHero = linked
+    ? linkedHero && heroToPayload(linkedHero)
+    : effectiveHeroPayload(storedHero, heroPayload)
+  const loadout = linked ?? (storedHero ? null : (loadouts.find((l) => l.id === activeId) ?? null))
   const heroKey = JSON.stringify(effectiveHero ?? null)
 
   useEffect(() => {
@@ -283,6 +308,8 @@ export function useCompareSlot(
     offensiveOverride,
     selectedPerks,
     hero,
+    loadout,
+    loadoutId: linked ? loadoutId : undefined,
     stats,
     statsLoading,
     hasSplit,
@@ -291,6 +318,7 @@ export function useCompareSlot(
     setLevel,
     setOffensive,
     setHero,
+    setLoadoutId,
     selectPerk,
     resetPerks,
   }

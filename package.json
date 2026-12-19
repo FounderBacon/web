@@ -1,6 +1,6 @@
 {
   "name": "founderbacon-web",
-  "version": "0.3.6",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "routes:generate": "node scripts/generate-sitemap-routes.mjs",

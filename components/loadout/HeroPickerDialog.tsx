@@ -15,14 +15,24 @@ const HERO_CLASSES: HeroClass[] = ["soldier", "constructor", "ninja", "outlander
 
 type SlotKind = "commander" | "support"
 
-interface HeroPickerDialogProps {
-  open: boolean
-  onOpenChange: (open: boolean) => void
+interface HeroPickerPanelProps {
+  // Faux : le panneau ne charge rien (dialogue ferme, tiroir replie).
+  active: boolean
   slotKind: SlotKind
   onSelect: (slot: LoadoutHeroSlot) => void
+  // Appele apres une selection reussie.
+  onDone: () => void
+  // Grille compacte pour un panneau etroit (tiroir).
+  compact?: boolean
 }
 
-export function HeroPickerDialog({ open, onOpenChange, slotKind, onSelect }: HeroPickerDialogProps) {
+/**
+ * Recherche et choix d'un hero : le corps du selecteur, sans cadre. Le dialogue
+ * l'enveloppe dans une modale ; l'editeur de loadout l'affiche en ligne, sous
+ * les slots, pour choisir sans perdre l'equipe de vue.
+ */
+export function HeroPickerPanel({ active, slotKind, onSelect, onDone, compact = false }: HeroPickerPanelProps) {
+  const open = active
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
   const [heroClass, setHeroClass] = useState<HeroClass | "">("")
@@ -125,17 +135,14 @@ export function HeroPickerDialog({ open, onOpenChange, slotKind, onSelect }: Her
         return
       }
       onSelect(slot)
-      onOpenChange(false)
+      onDone()
     } finally {
       setBusySlug(null)
     }
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent aria-describedby={undefined} className="grid w-full max-w-2xl gap-0 overflow-hidden bg-king-900 p-0 sm:max-w-2xl" showCloseButton={false}>
-        <DialogTitle className="sr-only">Pick a hero</DialogTitle>
-
+    <div className="grid gap-0">
         <div className="flex items-center gap-3 border-b border-border px-4 py-3">
           <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
           <input
@@ -189,7 +196,7 @@ export function HeroPickerDialog({ open, onOpenChange, slotKind, onSelect }: Her
         </div>
 
         <TooltipProvider delayDuration={200}>
-          <ul className="grid max-h-80 grid-cols-3 gap-2 overflow-y-auto p-3 sm:grid-cols-4">
+          <ul className={`grid max-h-80 gap-2 overflow-y-auto p-3 ${compact ? "grid-cols-3" : "grid-cols-3 sm:grid-cols-4"}`}>
             {heroes.length === 0 && !loading ? (
               <li className="col-span-full px-4 py-10 text-center text-sm text-muted-foreground">No heroes found</li>
             ) : (
@@ -261,6 +268,23 @@ export function HeroPickerDialog({ open, onOpenChange, slotKind, onSelect }: Her
             </div>
           </div>
         )}
+    </div>
+  )
+}
+
+interface HeroPickerDialogProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  slotKind: SlotKind
+  onSelect: (slot: LoadoutHeroSlot) => void
+}
+
+export function HeroPickerDialog({ open, onOpenChange, slotKind, onSelect }: HeroPickerDialogProps) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent aria-describedby={undefined} className="grid w-full max-w-2xl gap-0 overflow-hidden bg-king-900 p-0 sm:max-w-2xl" showCloseButton={false}>
+        <DialogTitle className="sr-only">Pick a hero</DialogTitle>
+        <HeroPickerPanel active={open} slotKind={slotKind} onSelect={onSelect} onDone={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>
   )

@@ -106,7 +106,7 @@ export function EffectsColumn({
 }
 
 // Slider segmente : N tiers separes physiquement (gap entre les segments), drag + click + clavier
-function PerkTierSlider({
+export function PerkTierSlider({
   tiers,
   selectedIndex,
   onCommit,

@@ -16,6 +16,14 @@ export type AnalyticsEventName =
   | "api_docs_click" // clic sur le lien API du menu
   | "feedback_prompt_click" // clic sur une invitation a donner son avis (source: nudge | inline)
   | "feedback_prompt_dismiss" // invitation fermee ("plus tard")
+  | "loadout_drawer_open" // tiroir des loadouts ouvert (source: navbar | compare)
+  | "loadout_select" // loadout choisi dans la liste (source: page | drawer)
+  | "loadout_create" // nouveau loadout (source: page | drawer)
+  | "loadout_duplicate" // loadout copie (source: page | drawer)
+  | "loadout_delete" // loadout supprime (source: page | drawer)
+  | "loadout_effect_view" // effet des loadouts calcule sur une arme (page Loadout)
+  | "compare_edit_perks" // editeur de build ouvert sur une colonne du comparateur
+  | "compare_duplicate_column" // colonne du comparateur dupliquee
 
 export type AnalyticsProps = Record<string, string | number | boolean>
 
